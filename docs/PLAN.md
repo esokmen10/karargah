@@ -73,10 +73,7 @@ Ayarlarda: Gündüz / Gece / Sisteme uy. Yeni temalar `KarargahColors` örneği 
 - [ ] Android imza anahtarı: Faz 1 sürümünden önce Secrets'a eklenecek.
 
 ## Bekleyen düzeltmeler (sıradaki pakette)
-- **Orta bölmedeki alt klasörler (bilgisayar):** Şu an yazı kadar küçük kutucuklar; bölmenin tüm genişliğini kaplayan satırlar olsun (not kartlarıyla aynı genişlikte). Notlardan ayırt edilsin diye arka plan rengi bir tık farklı olsun.
-- **Windows'ta tek dosyalık kurulum (setup.exe):** Zip yerine kurulum sihirbazı (Inno Setup, ücretsiz). Yönetici izni istemeden kullanıcı klasörüne kurulsun; Başlat menüsü ve masaüstü kısayolu; Program Ekle/Kaldır'dan kaldırılabilsin. Otomatik güncelleme de kurulum dosyasını sessizce çalıştıracak şekilde uyarlanacak. (İmzasız olduğu için SmartScreen uyarısı yine çıkar.) Mac için de aynısı: .dmg ("Karargâh'ı Uygulamalar klasörüne sürükle" penceresi).
-  - Kurulum sihirbazının karşılama sayfasında (sadece Windows) kısa tanıtım ve kullanma kılavuzu. Mac'te "Beni oku" dosyası OLMAYACAK.
-- **Ayarlar › Hakkında (Windows, macOS, Android):** Aşağıdaki tanıtım ve kullanma kılavuzu metni uygulamanın içinde, her cihazda.
+- (Şimdilik yok.)
 
 ### Kurulum sihirbazı ve Hakkında metni
 **Karargâh'a hoş geldiniz**
@@ -96,15 +93,21 @@ Karargâh, piyasadaki not alma uygulamalarının yüksek abonelik ücretlerine b
 ## Öneriler
 
 ### Kabul edilenler (sıradaki paketlere)
-- **Masaüstünde kısayolla hızlı not:** Hangi uygulamada olursan ol, kısayolla küçük hızlı not penceresi. (Ay başı paketi)
 - **Fotoğraf ve taramalarda arama (OCR):** Fotoğraf ve taranmış PDF'lerdeki yazı cihazda okunur, aramada çıkar.
 - **Google Takvim:** Not/görevlere tarih-saat → ayrı "Karargâh" takviminde etkinlik (hatırlatmayı Google gönderir); takvimdeki etkinlikten toplantı/ders notu açma. Takvim izni için "doğrulanmamış uygulama" uyarısı çıkabilir.
-- **Not içinde arama:** Uzun notta kelime bulma ve vurgulama.
 - **Word ve Markdown olarak dışa aktarma** (PDF'in yanına).
-- **Silinen eklerin Drive kopyasını temizleme.**
 
 ### Yapıldı (0.7.0)
 - Şablonlar, PDF olarak dışa aktarma, kilitli klasör, elle sıralama, arşiv, not birleştirme, iki notu yan yana açma, görevlere son tarih ve gruplu görev listesi.
+
+### Yapıldı (1.0.0)
+- Orta bölmede tam genişlik, ayrı tonda alt klasör satırları.
+- Not içinde arama (Ctrl/Cmd+F, vurgulama, önceki/sonraki).
+- Bilgisayarda genel kısayolla hızlı not (Ctrl+Alt+N / Cmd+Option+N; uygulama açıkken).
+- Windows kurulum sihirbazı (yönetici izni yok, tanıtım sayfası, kısayollar, Ayarlar › Uygulamalar'dan kaldırma; güncelleme sessiz kurulum). Mac'te Uygulamalar'a sürükle pencereli .dmg.
+- Ayarlar › Hakkında (tanıtım, kılavuz, sürüm, imza).
+- Silinen eklerin Drive kopyasının temizlenmesi; Ayarlar › Google Drive'da kaplanan alan kutusu.
+- Depo herkese açık yapıldı (kişisel izler temizlendi, geçmiş tek kayda indirildi); derlemeler artık ücretsiz.
 
 ### Bekleyenler
 - **Odak modu:** Menüleri gizleyip sadece yazıyı gösteren ekran.
