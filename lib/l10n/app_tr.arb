@@ -412,5 +412,13 @@
         "type": "int"
       }
     }
+  },
+  "subfolderCount": "{count} alt klasör",
+  "@subfolderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -263,5 +263,6 @@
   "driveCleanConfirm": "Clean up",
   "driveCleanDone": "{count} unused files deleted",
   "driveCleanNone": "No unused attachments, all clean",
-  "driveCleanFailed": "Couldn't clean up; make sure sync is working first."
+  "driveCleanFailed": "Couldn't clean up; make sure sync is working first.",
+  "subfolderCount": "{count, plural, =1{1 subfolder} other{{count} subfolders}}"
 }

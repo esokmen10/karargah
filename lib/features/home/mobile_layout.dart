@@ -279,7 +279,7 @@ class FolderRow extends StatelessWidget {
     final subs = store.childFolders(folder.id).length;
     final meta = [
       l.noteCount(store.noteCountIn(folder.id)),
-      if (subs > 0) '$subs ${l.subfolders.toLowerCase()}',
+      if (subs > 0) l.subfolderCount(subs),
     ].join(' · ');
     return ContextMenuArea(
       onMenu: (p) => showFolderContextMenu(context, p, store, folder),
