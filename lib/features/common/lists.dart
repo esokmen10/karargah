@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -67,7 +68,15 @@ class NoteTile extends StatelessWidget {
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
+          // Cmd+tık (Mac) / Ctrl+tık (Windows): notu yan yana aç.
+          onTap: () {
+            final k = HardwareKeyboard.instance;
+            if (onOpenSide != null && (k.isMetaPressed || k.isControlPressed)) {
+              onOpenSide!();
+            } else {
+              onTap();
+            }
+          },
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(

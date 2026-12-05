@@ -24,7 +24,8 @@ class AboutText {
               'kendiliğinden eşitlenir; internet yokken de çalışır, bağlantı gelince eşitler.'),
       ('Düzen',
           'Kitaplık › Klasör › Not. Hızlı not için Ctrl+N ya da "Hızlı Notlar" kitaplığı. Bilgisayarda uygulama '
-              'açıkken Ctrl+Alt+N (Mac\'te Cmd+Option+N) her yerden hızlı not penceresini açar.'),
+              'açıkken Ctrl+Alt+N (Mac\'te Cmd+Option+N) her yerden hızlı not penceresini açar. Geniş pencerede bir not açıkken '
+              'başka bir nota Ctrl+tık (Mac\'te Cmd+tık) ya da sağ tık › "Yan yana aç" ile iki notu yan yana görürsünüz.'),
       ('Biçim',
           'Not ekranındaki araç çubuğu; Ctrl+B kalın, Ctrl+I italik, Ctrl+F not içinde arama. "1." ya da "-" ile '
               'başlayan satırlarda Enter liste devam ettirir.'),
@@ -48,7 +49,8 @@ class AboutText {
               'devices; it works offline and syncs when you are back online.'),
       ('Layout',
           'Library › Folder › Note. Ctrl+N or the "Quick Notes" library for a quick note. On a computer, while the '
-              'app is running, Ctrl+Alt+N (Cmd+Option+N on Mac) opens a quick note from anywhere.'),
+              'app is running, Ctrl+Alt+N (Cmd+Option+N on Mac) opens a quick note from anywhere. In a wide window, with a note '
+              'open, Ctrl+click (Cmd+click on Mac) another note or right-click › "Open side by side".'),
       ('Formatting',
           'Use the toolbar; Ctrl+B bold, Ctrl+I italic, Ctrl+F find in note. Enter continues lines that start '
               'with "1." or "-".'),
