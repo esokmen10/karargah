@@ -140,6 +140,26 @@ class SyncController extends ChangeNotifier {
     }
   }
 
+  /// Drive'daki "Ekler" klasöründe hiçbir notun (çöptekiler dahil) kullanmadığı
+  /// dosyaları siler. Önce eşitler ki başka cihazdan gelen notlar da hesaba katılsın.
+  /// Silinen dosya sayısını döndürür; bağlı değilse ya da eşitleme olmadıysa null.
+  Future<int?> cleanUnusedAttachments() async {
+    final remote = _remote;
+    if (remote == null) return null;
+    await syncNow();
+    if (phase == SyncPhase.error || store.allNotesCount == 0) return null;
+    final used = {for (final a in store.allAttachments) a.fileName};
+    var deleted = 0;
+    for (final e in await remote.list(folder: attachmentsFolder)) {
+      if (used.contains(e.name)) continue;
+      try {
+        await remote.delete(e.id);
+        deleted++;
+      } catch (_) {}
+    }
+    return deleted;
+  }
+
   Future<void> syncNow() async {
     final remote = _remote;
     if (remote == null) return;

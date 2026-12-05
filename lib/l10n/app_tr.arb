@@ -398,5 +398,19 @@
   "quickNoteWindowTitle": "Hızlı not",
   "quickNoteSaved": "Hızlı Notlar'a kaydedildi",
   "quickNoteHint": "Aklındakini yaz… (Ctrl+Enter kaydeder)",
-  "quickNoteSave": "Kaydet"
+  "quickNoteSave": "Kaydet",
+  "driveCleanButton": "Kullanılmayan ekleri temizle",
+  "driveCleanTitle": "Kullanılmayan ekler silinsin mi?",
+  "driveCleanBody": "Drive'daki \"Ekler\" klasöründen, hiçbir notun (çöp kutusundakiler dahil) kullanmadığı dosyalar silinir. Önce eşitleme yapılır. Diğer cihazlarınızda o an eklenmekte olan bir dosya yoksa güvenlidir.",
+  "driveCleanConfirm": "Temizle",
+  "driveCleanDone": "{count} kullanılmayan dosya silindi",
+  "driveCleanNone": "Kullanılmayan ek yok, her şey temiz",
+  "driveCleanFailed": "Temizlenemedi; önce eşitlemenin çalıştığından emin olun.",
+  "@driveCleanDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

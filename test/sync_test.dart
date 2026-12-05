@@ -275,4 +275,18 @@ void main() {
     expect(drive.files.length, 1);
     c.dispose();
   });
+
+  test('Kullanılmayan ekleri temizle: eski artıklar silinir, kullanılanlar kalır', () async {
+    final n = a.store.createNote(title: 'Ekli');
+    await a.store.addAttachmentBytes(n.id, 'kalsin.png', [1]);
+    await a.sync();
+    // Eski sürümden kalmış, hiçbir notun bilmediği bir dosya:
+    await drive.uploadBytes('eski.png', [9], folder: attachmentsFolder);
+    final c = SyncController(store: a.store, repo: a.repo);
+    c.connect(drive);
+    final deleted = await c.cleanUnusedAttachments();
+    expect(deleted, 1);
+    expect(drive.namesIn(attachmentsFolder).length, 1);
+    c.dispose();
+  });
 }

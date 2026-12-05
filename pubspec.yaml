@@ -1,7 +1,7 @@
 name: karargah
 description: "Karargâh – kişisel not uygulaması (Windows, macOS, Android)."
 publish_to: "none"
-version: 1.0.0+17
+version: 1.0.1+18
 
 environment:
   sdk: ">=3.8.0 <4.0.0"

@@ -256,5 +256,12 @@
   "quickNoteWindowTitle": "Quick note",
   "quickNoteSaved": "Saved to Quick Notes",
   "quickNoteHint": "Type it down… (Ctrl+Enter saves)",
-  "quickNoteSave": "Save"
+  "quickNoteSave": "Save",
+  "driveCleanButton": "Clean up unused attachments",
+  "driveCleanTitle": "Delete unused attachments?",
+  "driveCleanBody": "Files in Drive's \"Ekler\" folder that no note uses (including notes in the trash) will be deleted. A sync runs first. It is safe as long as none of your other devices is adding an attachment right now.",
+  "driveCleanConfirm": "Clean up",
+  "driveCleanDone": "{count} unused files deleted",
+  "driveCleanNone": "No unused attachments, all clean",
+  "driveCleanFailed": "Couldn't clean up; make sure sync is working first."
 }

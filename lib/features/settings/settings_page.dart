@@ -807,6 +807,33 @@ class _DriveUsageBox extends StatefulWidget {
 
 class _DriveUsageBoxState extends State<_DriveUsageBox> {
   late Future<DriveUsage?> _future = widget.sync.usage();
+  bool _cleaning = false;
+
+  Future<void> _clean() async {
+    final l = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.driveCleanTitle),
+        content: Text(l.driveCleanBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.driveCleanConfirm)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _cleaning = true);
+    final n = await widget.sync.cleanUnusedAttachments();
+    if (!mounted) return;
+    setState(() {
+      _cleaning = false;
+      _future = widget.sync.usage();
+    });
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+      content: Text(n == null ? l.driveCleanFailed : n == 0 ? l.driveCleanNone : l.driveCleanDone(n)),
+    ));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -869,6 +896,16 @@ class _DriveUsageBoxState extends State<_DriveUsageBox> {
               row(l.driveUsageNotes(u.noteFiles), formatBytes(u.notesBytes)),
               row(l.driveUsageAttachments(u.attachmentFiles), formatBytes(u.attachmentsBytes)),
               row(l.driveUsageReadable, formatBytes(u.readableBytes)),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: _cleaning ? null : _clean,
+                  icon: _cleaning
+                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.cleaning_services_outlined, size: 18),
+                  label: Text(l.driveCleanButton),
+                ),
+              ),
               if (used != null) ...[
                 const SizedBox(height: 10),
                 if (limit != null && limit > 0) ...[
