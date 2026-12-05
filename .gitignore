@@ -1,0 +1,59 @@
+# --- Flutter / Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+.DS_Store
+*.log
+*.swp
+
+# Otomatik üretilen dil dosyaları (derlemede yeniden oluşur)
+lib/l10n/app_localizations*.dart
+
+# --- Android ---
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+**/android/**/gradle-wrapper.jar
+**/android/gradlew
+**/android/gradlew.bat
+**/android/**/GeneratedPluginRegistrant.java
+
+# --- macOS ---
+macos/Flutter/ephemeral/
+macos/Pods/
+**/xcuserdata/
+**/DerivedData/
+
+# --- Windows ---
+windows/flutter/ephemeral/
+
+# --- GİZLİ BİLGİLER: ASLA DEPOYA GİRMEZ ---
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+key.properties
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+client_secret*.json
+credentials*.json
+service-account*.json
+secrets/

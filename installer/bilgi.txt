@@ -1,0 +1,25 @@
+﻿Karargâh'a hoş geldiniz
+
+Karargâh, piyasadaki not alma uygulamalarının yüksek abonelik ücretlerine bir itiraz olarak, Efe Sökmen tarafından yapay zekâ Claude ile birlikte geliştirildi. Ücretsizdir; reklam, abonelik ve gizli ücret yoktur. Notlarınız başka bir sunucuya değil, kendi Google Drive'ınıza kaydedilir.
+
+Kısa kullanma kılavuzu
+
+• Eşitleme: Ayarlar › Google Drive'dan hesabınızı bağlayın. Notlarınız Windows, macOS ve Android cihazlarınızda kendiliğinden eşitlenir; internet yokken de çalışır, bağlantı gelince eşitler.
+
+• Düzen: Kitaplık › Klasör › Not. Hızlı not için Ctrl+N ya da "Hızlı Notlar" kitaplığı. Uygulama açıkken Ctrl+Alt+N her yerden hızlı not penceresini açar.
+
+• Biçim: Not ekranındaki araç çubuğu; Ctrl+B kalın, Ctrl+I italik, Ctrl+F not içinde arama. "1." ya da "-" ile başlayan satırlarda Enter liste devam ettirir.
+
+• Ekler: Ataş düğmesiyle fotoğraf, PDF, ses; dosyaları nota sürükleyip bırakabilirsiniz.
+
+• Görevler: Notun altındaki görevlere son tarih verin; Görevler ekranında Bugün / Bu hafta / Gecikenler.
+
+• Gizlilik: Kitaplığa ya da klasöre sağ tıklayıp Kilitle.
+
+• Yedek: Drive'daki "Karargâh/Okunabilir notlar" klasöründe notlarınızın düz metin kopyası durur.
+
+• Güncellemeler: Yeni sürüm çıkınca uygulama sorar; "İndir" ve "Yeniden başlat" yeterli.
+
+Kaldırmak için: Windows Ayarlar › Uygulamalar › Karargâh › Kaldır. Notlarınız Drive'da kalır.
+
+Efe SÖKMEN

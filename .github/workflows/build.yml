@@ -1,0 +1,205 @@
+name: Derleme
+
+# Kurulabilir dosyaları üretir: Android (.apk), Windows (.zip), macOS (.zip).
+# - "surum" dalına yükleme yapılınca çalışır ve pubspec.yaml'daki sürüm numarasıyla
+#   (ör. v0.1.0) Releases sayfasına koyar.
+# - GitHub'da Actions > Derleme > "Run workflow" ile elle de çalıştırılabilir (sadece dosya üretir).
+# macOS dakikası 10 kat sayıldığı için her yüklemede değil, sadece sürüm çıkarken çalışır.
+
+on:
+  push:
+    # android-deneme: sadece Android'i derler (ucuz deneme), sürüm çıkarmaz.
+    branches: [surum, android-deneme, windows-deneme]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+  GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+  GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+  FLUTTER_CREATE: flutter create --org com.esokmen --project-name karargah --platforms=android,windows,macos .
+
+jobs:
+  android:
+    name: Android (APK)
+    if: github.ref_name != 'windows-deneme'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörü yoksa oluştur
+        run: '[ -d android ] || $FLUTTER_CREATE'
+      - name: Sürüm numarası
+        shell: bash
+        run: echo "APP_VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')" >> "$GITHUB_ENV"
+      - run: flutter pub get
+      - name: Uygulama simgesi
+        run: dart run flutter_launcher_icons
+      - name: İmza anahtarı (GitHub Secrets'ta varsa)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/karargah.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/karargah.jks" >> "$GITHUB_ENV"
+            echo "Sabit imza anahtarı kullanılıyor."
+          else
+            echo "::warning title=İmza::Sabit imza anahtarı yok; geçici imza kullanılıyor."
+          fi
+      - name: APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -o pipefail
+          flutter build apk --release --dart-define=GOOGLE_DESKTOP_CLIENT_ID="$GOOGLE_DESKTOP_CLIENT_ID" --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET="$GOOGLE_DESKTOP_CLIENT_SECRET" --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID" --dart-define=APP_VERSION="$APP_VERSION" 2>&1 | tee build.log || {
+            grep -E "^e: |error:|What went wrong|Execution failed|requires|minSdk|> " build.log | head -n 30 | sed 's/^/::error title=apk::/'
+            exit 1
+          }
+      - run: cp build/app/outputs/flutter-apk/app-release.apk karargah-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karargah-android
+          path: karargah-android.apk
+          retention-days: 14
+
+  windows:
+    name: Windows
+    if: github.ref_name != 'android-deneme'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörü yoksa oluştur
+        shell: bash
+        run: '[ -d windows ] || $FLUTTER_CREATE'
+      - name: Sürüm numarası
+        shell: bash
+        run: echo "APP_VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')" >> "$GITHUB_ENV"
+      - run: flutter pub get
+      - name: Uygulama simgesi
+        run: dart run flutter_launcher_icons
+      - name: Windows derlemesi
+        shell: bash
+        run: |
+          set -o pipefail
+          flutter build windows --release --dart-define=GOOGLE_DESKTOP_CLIENT_ID="$GOOGLE_DESKTOP_CLIENT_ID" --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET="$GOOGLE_DESKTOP_CLIENT_SECRET" --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID" --dart-define=APP_VERSION="$APP_VERSION" 2>&1 | tee build.log || {
+            grep -iE "error|failed|cannot|could not" build.log | head -n 40 | sed 's/^/::error title=win::/'
+            exit 1
+          }
+      - name: Paketle
+        shell: pwsh
+        run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath karargah-windows.zip
+      - name: Kurulum dosyası (Inno Setup)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:APP_VERSION" installer\karargah.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Move-Item dist\karargah-windows-setup.exe karargah-windows-setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karargah-windows
+          path: |
+            karargah-windows.zip
+            karargah-windows-setup.exe
+          retention-days: 14
+
+  macos:
+    name: macOS
+    if: github.ref_name != 'android-deneme' && github.ref_name != 'windows-deneme'
+    # Apple Silicon makinelerinde GitHub'da sık sık yer kalmıyor; Intel makine de
+    # her iki işlemciye uyan (universal) uygulama üretir.
+    runs-on: macos-15-intel
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörü yoksa oluştur
+        run: '[ -d macos ] || $FLUTTER_CREATE'
+      - name: Sürüm numarası
+        shell: bash
+        run: echo "APP_VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')" >> "$GITHUB_ENV"
+      - run: flutter pub get
+      - name: Uygulama simgesi
+        run: dart run flutter_launcher_icons
+      - run: flutter build macos --release --dart-define=GOOGLE_DESKTOP_CLIENT_ID="$GOOGLE_DESKTOP_CLIENT_ID" --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET="$GOOGLE_DESKTOP_CLIENT_SECRET" --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID" --dart-define=APP_VERSION="$APP_VERSION"
+      - name: Paketle
+        run: |
+          APP=$(find build/macos/Build/Products/Release -maxdepth 1 -name '*.app' | head -n 1)
+          ditto -c -k --keepParent "$APP" karargah-macos.zip
+          # "Uygulamalar'a sürükle" pencereli disk görüntüsü
+          mkdir -p dmg
+          ditto "$APP" "dmg/$(basename "$APP")"
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Karargâh" -srcfolder dmg -ov -format UDZO karargah-macos.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karargah-macos
+          path: |
+            karargah-macos.zip
+            karargah-macos.dmg
+          retention-days: 14
+
+  surum:
+    name: Releases sayfasına koy
+    if: github.ref == 'refs/heads/surum'
+    needs: [android, windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sürüm numarası
+        id: surum
+        run: echo "etiket=v$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.surum.outputs.etiket }}
+          name: Karargâh ${{ steps.surum.outputs.etiket }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: |
+            dist/karargah-android.apk
+            dist/karargah-windows.zip
+            dist/karargah-windows-setup.exe
+            dist/karargah-macos.zip
+            dist/karargah-macos.dmg
+          generate_release_notes: true
+      # Uygulamanın kendini güncellemek için baktığı herkese açık depo (sadece kurulum dosyaları).
+      - name: Güncelleme deposuna koy
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: esokmen10/karargah-surumler
+          token: ${{ secrets.RELEASES_TOKEN }}
+          tag_name: ${{ steps.surum.outputs.etiket }}
+          name: Karargâh ${{ steps.surum.outputs.etiket }}
+          target_commitish: main
+          prerelease: false
+          make_latest: 'true'
+          files: |
+            dist/karargah-android.apk
+            dist/karargah-windows.zip
+            dist/karargah-windows-setup.exe
+            dist/karargah-macos.zip
+            dist/karargah-macos.dmg

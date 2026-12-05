@@ -1,0 +1,402 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Karargâh",
+  "navNotes": "Notlar",
+  "navTasks": "Görevler",
+  "navProjects": "Kitaplıklar",
+  "navSettings": "Ayarlar",
+  "navAllNotes": "Tüm notlar",
+  "navTrash": "Çöp kutusu",
+  "sidebarPinned": "SABİTLENENLER",
+  "sidebarProjects": "KİTAPLIKLAR",
+  "newItem": "Yeni",
+  "newNote": "Yeni not",
+  "newProject": "Yeni kitaplık",
+  "addFolder": "Klasör ekle",
+  "addNote": "Not ekle",
+  "rename": "Yeniden adlandır",
+  "changeColor": "Rengi değiştir",
+  "moveToTrash": "Çöp kutusuna taşı",
+  "searchHint": "Notlarda ara",
+  "emptyTitle": "Karargâh'a hoş geldin",
+  "emptyBody": "Henüz bir kitaplığın yok. İlk kitaplığını oluşturarak başla; içine klasör, alt klasör ve not ekleyebilirsin.",
+  "createFirstProject": "İlk kitaplığını oluştur",
+  "noNoteSelected": "Bir not seç ya da yeni bir not oluştur.",
+  "untitledNote": "Başlıksız not",
+  "titleHint": "Başlık",
+  "bodyHint": "Yazmaya başla…",
+  "tasksHeader": "YAPILACAKLAR",
+  "addTaskHint": "Görev ekle ve Enter'a bas",
+  "pin": "Sabitle",
+  "unpin": "Sabitlemeyi kaldır",
+  "moveNote": "Taşı",
+  "noLocation": "Konumsuz",
+  "lastEdited": "Son düzenleme: {when}",
+  "@lastEdited": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Bugün {time}",
+  "@today": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterday": "Dün {time}",
+  "@yesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noteCount": "{count} not",
+  "@noteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kindProject": "Kitaplık",
+  "kindFolder": "Klasör",
+  "kindNote": "Not",
+  "createTitle": "Yeni oluştur",
+  "nameLabel": "Ad",
+  "noteTitleLabel": "Başlık (isteğe bağlı)",
+  "whereLabel": "Nereye?",
+  "colorLabel": "Renk",
+  "create": "Oluştur",
+  "cancel": "İptal",
+  "save": "Kaydet",
+  "folderNeedsParent": "Klasör bir kitaplığın veya klasörün içine eklenir. Önce bir kitaplık oluştur.",
+  "trashInfo": "Çöp kutusundaki öğeler 30 gün sonra kalıcı olarak silinir.",
+  "restore": "Geri al",
+  "deleteForever": "Kalıcı olarak sil",
+  "emptyTrash": "Çöp kutusunu boşalt",
+  "emptyTrashConfirm": "Çöp kutusundaki her şey kalıcı olarak silinecek. Emin misin?",
+  "deleteForeverConfirm": "Bu öğe kalıcı olarak silinecek. Emin misin?",
+  "daysLeft": "{days} gün sonra silinecek",
+  "@daysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashEmpty": "Çöp kutusu boş",
+  "noTasks": "Henüz görev yok. Bir notun içine görev ekleyebilirsin.",
+  "noResults": "Sonuç bulunamadı",
+  "folderEmpty": "Burası henüz boş.",
+  "movedToTrash": "Çöp kutusuna taşındı",
+  "undo": "Geri al",
+  "openTasks": "{count} açık görev",
+  "@openTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subfolders": "Alt klasörler",
+  "notesHeader": "NOTLAR",
+  "moreActions": "Diğer işlemler",
+  "delete": "Sil",
+  "themeLabel": "Görünüm",
+  "themeLight": "Gündüz",
+  "themeDark": "Gece",
+  "themeSystem": "Sisteme uy",
+  "languageLabel": "Dil",
+  "syncLocalOnly": "Notlar bu cihazda",
+  "syncLocalOnlyDetail": "Google Drive bağlantısı henüz kurulmadı",
+  "syncing": "Eşitleniyor…",
+  "syncedAt": "Drive ile eşitlendi",
+  "syncFailed": "Eşitlenemedi",
+  "syncFailedDetail": "Tekrar denemek için dokun",
+  "driveSection": "Google Drive",
+  "driveConnect": "Google ile bağlan",
+  "driveDisconnect": "Bağlantıyı kes",
+  "driveConnectedAs": "{email} hesabına bağlı",
+  "driveConnected": "Drive'a bağlı",
+  "driveTapToConnect": "Bağlanmak için dokun",
+  "driveNotConfigured": "Bu sürümde Google bağlantısı yok",
+  "driveSignInFailed": "Google'a bağlanılamadı. Tekrar dene.",
+  "driveDesktopHint": "Tarayıcıda açılan Google sayfasından izin ver, sonra uygulamaya dön.",
+  "driveDisconnectInfo": "Notların bu cihazda kalır; sadece eşitleme durur.",
+  "driveSyncNow": "Şimdi eşitle",
+  "@driveConnectedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "history": "Geçmiş",
+  "historyTitle": "Sürüm geçmişi",
+  "historyEmpty": "Henüz eski bir sürüm yok. Not değiştikçe eski hâlleri burada birikir.",
+  "historyInfo": "Her notun son 50 sürümü bu cihazda saklanır.",
+  "restoreVersion": "Bu sürüme dön",
+  "versionRestored": "Not eski sürümüne döndürüldü",
+  "versionTasks": "{count} görev",
+  "close": "Kapat",
+  "@versionTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateSection": "Güncellemeler",
+  "updateCurrent": "Bu cihazdaki sürüm: {version}",
+  "updateCheck": "Güncellemeleri denetle",
+  "updateChecking": "Denetleniyor…",
+  "updateUpToDate": "En güncel sürümü kullanıyorsun.",
+  "updateAvailable": "Yeni sürüm var: {version}. İndirilsin mi?",
+  "updateInstall": "Güncelle",
+  "updateDownloading": "Sürüm {version} indiriliyor… %{percent}",
+  "updateReadyDesktop": "Sürüm {version} indirildi. Yeniden başlatınca kurulur.",
+  "updateRestart": "Yeniden başlat",
+  "updateLater": "Sonra",
+  "updateFailed": "Güncelleme denetlenemedi. İnternet bağlantını kontrol et.",
+  "updateDevBuild": "Geliştirme derlemesi; güncelleme denetlenmez.",
+  "@updateCurrent": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateReadyDesktop": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateDownloading": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "themeAuto": "Otomatik",
+  "themeAutoHint": "Cihaz gündüzse Gündüz, geceyse Gece",
+  "paletteIvory": "Fildişi",
+  "paletteInk": "Mürekkep",
+  "paletteSepia": "Sepya",
+  "paletteNavyGold": "Lacivert",
+  "paletteGraphite": "Grafit",
+  "palettePlum": "Mürdüm",
+  "fontLabel": "Yazı tipi",
+  "fontSystem": "Cihazın yazısı",
+  "textSizeLabel": "Yazı boyutu",
+  "textSizeSmall": "Küçük",
+  "textSizeNormal": "Normal",
+  "textSizeLarge": "Büyük",
+  "textSizeHuge": "Çok büyük",
+  "fontPreview": "Karargâh'ta bugün ne yazacağız?",
+  "updateInstallFailed": "Son güncelleme kurulamadı. Yeni sürüm yine indirilecek; olmazsa bana haber ver.",
+  "updateInstallFailedMac": "Son güncelleme kurulamadı. Uygulamayı Uygulamalar klasörüne taşıyıp oradan açarsan sorun çözülür.",
+  "updateDownload": "İndir",
+  "paletteSage": "Adaçayı",
+  "paletteLavender": "Lavanta",
+  "paletteRose": "Gül kurusu",
+  "paletteSky": "Gökyüzü",
+  "paletteMidnight": "Gece yarısı",
+  "paletteOcean": "Okyanus",
+  "paletteForest": "Orman",
+  "paletteEspresso": "Kahve",
+  "paletteCustom": "Benim temam",
+  "driveNotConnected": "Bağlı değil",
+  "themeHeading": "Tema",
+  "themesLight": "AÇIK TEMALAR",
+  "themesDark": "KOYU TEMALAR",
+  "customBackground": "Zemin rengi",
+  "customText": "Yazı rengi",
+  "customAccent": "Vurgu rengi",
+  "customIntro": "Üç renk seç; kenarlar, kartlar ve soluk yazılar bunlardan otomatik üretilir.",
+  "customLowContrast": "Yazı ile zemin birbirine çok yakın; okumak zor olabilir.",
+  "customStartFrom": "Bir temadan başla",
+  "customApply": "Kaydet ve kullan",
+  "driveFolderInfo": "Notlar Drive'ında \"Karargâh\" klasöründe",
+  "driveSyncing": "Eşitleniyor…",
+  "driveSyncError": "Son eşitleme başarısız oldu",
+  "driveLastSync": "Son eşitleme: {when}",
+  "driveLastReport": "{up} gönderildi, {down} alındı",
+  "driveAccountHeading": "Hesap",
+  "driveIntro": "Google hesabını bağlarsan notların Drive'ında saklanır ve tüm cihazlarında aynı olur.",
+  "colorHue": "Ton",
+  "colorSaturation": "Doygunluk",
+  "colorBrightness": "Parlaklık",
+  "@driveLastSync": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@driveLastReport": {
+    "placeholders": {
+      "up": {
+        "type": "int"
+      },
+      "down": {
+        "type": "int"
+      }
+    }
+  },
+  "open": "Aç",
+  "fmtBold": "Kalın (Ctrl/Cmd+B)",
+  "fmtItalic": "İtalik (Ctrl/Cmd+I)",
+  "fmtStrike": "Üstü çizili",
+  "fmtHeading": "Başlık",
+  "fmtQuote": "Alıntı",
+  "fmtCheckbox": "Onay kutusu",
+  "fmtBullet": "Madde listesi",
+  "fmtNumbered": "Numaralı liste",
+  "fmtCode": "Kod",
+  "navInbox": "Gelen kutusu",
+  "inboxHint": "Paylaşılanlar ve yeri olmayan notlar; sağ tıkla (uzun bas) › Taşı",
+  "inboxEmpty": "Gelen kutusu boş.",
+  "sortLabel": "Sırala",
+  "sortUpdated": "Son düzenlenen",
+  "sortCreated": "Son oluşturulan",
+  "sortTitle": "Ada göre (A–Z)",
+  "attachAdd": "Ekle",
+  "attachFile": "Dosya veya fotoğraf",
+  "attachCamera": "Fotoğraf çek",
+  "attachScan": "Belge tara",
+  "attachAudio": "Ses kaydet",
+  "attachFailed": "Eklenemedi. Tekrar dener misin?",
+  "attachMicDenied": "Mikrofon izni verilmedi.",
+  "attachStopSave": "Bitir ve ekle",
+  "attachHeader": "EKLER",
+  "attachNotYet": "Bu dosya henüz Drive'dan inmedi; eşitleme bitince açılır.",
+  "attachNotYetShort": "Drive'dan iniyor",
+  "attachRemove": "Eki kaldır",
+  "attachOpenOutside": "Başka uygulamada aç",
+  "duplicateNote": "Çoğalt",
+  "quickNote": "Hızlı not",
+  "quickPlaces": "Hızlı seç",
+  "swipeShare": "Paylaş",
+  "swipePin": "Sabitle",
+  "swipeUnpin": "Sabitlemeyi kaldır",
+  "collapse": "Daralt",
+  "expand": "Genişlet",
+  "dropHere": "Dosyaları nota eklemek için bırak",
+  "attachRemoved": "Ek kaldırıldı",
+  "navArchive": "Arşiv",
+  "archive": "Arşivle",
+  "unarchive": "Arşivden çıkar",
+  "archived": "Arşive alındı",
+  "unarchived": "Arşivden çıkarıldı",
+  "archiveHint": "Bitmiş ama saklamak istediğin notlar. Listelerde görünmezler.",
+  "archiveEmpty": "Arşiv boş.",
+  "mergeNote": "Başka notla birleştir…",
+  "mergeInto": "Hangi notun sonuna eklensin?",
+  "merged": "Notlar birleştirildi; eski not çöp kutusunda.",
+  "openSide": "Yan yana aç",
+  "closeSide": "Kapat",
+  "exportPdf": "PDF olarak dışa aktar",
+  "pdfSaved": "PDF kaydedildi: {path}",
+  "pdfFailed": "PDF oluşturulamadı.",
+  "saveAsTemplate": "Şablon olarak kaydet",
+  "savedAsTemplate": "Şablon kaydedildi (Şablonlar kitaplığı).",
+  "templateLabel": "Şablon",
+  "templateNone": "Boş not",
+  "sortManual": "Elle (sürükleyerek)",
+  "dragToReorder": "Sürükleyerek sırala",
+  "dueDate": "Son tarih",
+  "dueToday": "Bugün",
+  "dueTomorrow": "Yarın",
+  "dueYesterday": "Dün",
+  "tasksOverdue": "Gecikenler",
+  "tasksThisWeek": "Bu hafta",
+  "tasksLater": "Daha sonra",
+  "tasksNoDate": "Tarihsiz",
+  "tasksDone": "Tamamlananlar",
+  "lockFolder": "Kilitle",
+  "removeLock": "Kilidi kaldır",
+  "lockedFolder": "Bu klasör kilitli.",
+  "unlock": "Kilidi aç",
+  "lockReason": "Kilitli klasörleri açmak için doğrula",
+  "lockSetPin": "Kilit şifresi belirle",
+  "lockRepeatPin": "Şifreyi tekrar gir",
+  "lockEnterPin": "Kilit şifresi",
+  "lockPinHint": "En az 4 rakam",
+  "lockPinMismatch": "Şifreler aynı değil.",
+  "lockWrongPin": "Şifre yanlış.",
+  "ok": "Tamam",
+  "@pdfSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "findInNote": "Not içinde ara",
+  "findNone": "Yok",
+  "findPrev": "Önceki",
+  "findNext": "Sonraki",
+  "aboutSection": "Hakkında",
+  "aboutSubtitle": "Tanıtım ve kullanma kılavuzu",
+  "driveUsageTitle": "Karargâh'ın Drive'da kapladığı alan",
+  "driveUsageRefresh": "Yenile",
+  "driveUsageError": "Şu an hesaplanamadı. İnternet bağlantısını kontrol edip yenileyin.",
+  "driveUsageNotes": "Notlar ve klasörler ({count} dosya)",
+  "@driveUsageNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "driveUsageAttachments": "Ekler ({count} dosya)",
+  "@driveUsageAttachments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "driveUsageReadable": "Okunabilir kopyalar",
+  "driveUsageAccount": "Google hesabınızın tamamı: {used} / {limit} dolu",
+  "@driveUsageAccount": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "driveUsageAccountNoLimit": "Google hesabınızda kullanılan: {used}",
+  "@driveUsageAccountNoLimit": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "quickNoteWindowTitle": "Hızlı not",
+  "quickNoteSaved": "Hızlı Notlar'a kaydedildi",
+  "quickNoteHint": "Aklındakini yaz… (Ctrl+Enter kaydeder)",
+  "quickNoteSave": "Kaydet"
+}

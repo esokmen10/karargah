@@ -1,0 +1,98 @@
+name: karargah
+description: "Karargâh – kişisel not uygulaması (Windows, macOS, Android)."
+publish_to: "none"
+version: 1.0.0+17
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.1.0
+  cupertino_ui: any
+  path_provider: ^2.1.5
+  crypto: ^3.0.6
+  googleapis: any
+  http: any
+  googleapis_auth: any
+  google_sign_in: ^7.2.0
+  url_launcher: ^6.3.1
+  open_filex: ^4.5.0
+  file_picker: any
+  image_picker: any
+  record: any
+  audioplayers: any
+  google_mlkit_document_scanner: any
+  share_plus: any
+  desktop_drop: any
+  pdf: any
+  local_auth: any
+  hotkey_manager: any
+  window_manager: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  generate: true
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+        - asset: assets/fonts/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 700
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora-Regular.ttf
+        - asset: assets/fonts/Lora-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Lora-Bold.ttf
+          weight: 700
+    - family: SourceSerif4
+      fonts:
+        - asset: assets/fonts/SourceSerif4-Regular.ttf
+        - asset: assets/fonts/SourceSerif4-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/SourceSerif4-Bold.ttf
+          weight: 700
+    - family: IBMPlexMono
+      fonts:
+        - asset: assets/fonts/IBMPlexMono-Regular.ttf
+        - asset: assets/fonts/IBMPlexMono-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexMono-Bold.ttf
+          weight: 700
+
+# Uygulama simgesi (logo: nane zeminde yumuşak kalem).
+# Derleme sırasında "dart run flutter_launcher_icons" ile üretilir.
+flutter_launcher_icons:
+  image_path: "assets/icon/icon.png"
+  android: true
+  min_sdk_android: 21
+  adaptive_icon_background: "#DDEFEA"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  ios: false
+  windows:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "assets/icon/icon_macos.png"

@@ -1,0 +1,68 @@
+name: Kontrol
+
+# Her yüklemede kodu analiz eder, testleri çalıştırır ve gizli bilgi taraması yapar.
+# Sadece Linux kullanır (en az dakika harcayan seçenek).
+# Hatalar, GitHub'daki kontrol sonucunda satır satır görünsün diye "::error" olarak yazdırılır.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kontrol-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analiz-test:
+    name: Analiz ve test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+
+      - name: Paketler
+        run: |
+          set -o pipefail
+          flutter pub get 2>&1 | tee pub.log || { tail -n 10 pub.log | sed 's/^/::error title=pub get::/'; exit 1; }
+
+      - name: Analiz
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-warnings 2>&1 | tee analyze.log || {
+            grep -E ' • ' analyze.log | head -n 10 | sed 's/^/::error title=analyze::/'
+            exit 1
+          }
+
+      # Pencere kısayolu paketi (nativeapi) testte de Linux pencere kütüphanelerini ister.
+      - name: Linux pencere kütüphaneleri
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libgtk-3-dev libx11-dev libxi-dev >/dev/null
+
+      - name: Test
+        run: |
+          set -o pipefail
+          flutter test --reporter expanded 2>&1 | tee test.log || {
+            awk '/EXCEPTION CAUGHT/{n=4} n>0{ if ($0 !~ /^[[:space:]]*$/ && $0 !~ /EXCEPTION CAUGHT/) {print; n--} }' test.log | head -n 10 | sed 's/^/::error title=test::/'
+            grep -E '\[E\]|Expected:|  Actual:|   Which:|Error: |error:' test.log | head -n 20 | sed 's/^/::error title=test::/'
+            exit 1
+          }
+
+  gizli-bilgi:
+    name: Gizli bilgi taraması
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
