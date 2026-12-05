@@ -148,7 +148,7 @@ jobs:
           ditto -c -k --keepParent "$APP" karargah-macos.zip
           # "Uygulamalar'a sürükle" pencereli disk görüntüsü
           mkdir -p dmg
-          ditto "$APP" "dmg/$(basename "$APP")"
+          ditto "$APP" "dmg/Karargâh.app"
           ln -s /Applications dmg/Applications
           hdiutil create -volname "Karargâh" -srcfolder dmg -ov -format UDZO karargah-macos.dmg
       - uses: actions/upload-artifact@v4

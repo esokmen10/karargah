@@ -300,10 +300,16 @@ Start-Process -FilePath '${setup.path}' -ArgumentList '/VERYSILENT','/SUPPRESSMS
 exec > "$dir/guncelle.log" 2>&1
 set -x
 while kill -0 $pid 2>/dev/null; do sleep 0.3; done
-TARGET="$running"
-if [ "${translocated ? 1 : 0}" = "1" ] || [ ! -w "\$(dirname "\$TARGET")" ]; then
-  if [ -w /Applications ]; then TARGET="/Applications/karargah.app"; else mkdir -p "$home/Applications"; TARGET="$home/Applications/karargah.app"; fi
+OLD="$running"
+# Uygulama artık büyük harfle "Karargâh.app" adını taşıyor; eski "karargah.app" yerine geçer.
+TARGET="\$(dirname "\$OLD")/Karargâh.app"
+if [ "${translocated ? 1 : 0}" = "1" ] || [ ! -w "\$(dirname "\$OLD")" ]; then
+  OLD=""
+  if [ -w /Applications ]; then TARGET="/Applications/Karargâh.app"; else mkdir -p "$home/Applications"; TARGET="$home/Applications/Karargâh.app"; fi
+  [ -e "\$(dirname "\$TARGET")/karargah.app" ] && OLD="\$(dirname "\$TARGET")/karargah.app"
 fi
+# Silinecek eski kopya yalnız küçük harfli "karargah.app" olabilir (yeni kurulumu silme).
+[ "\$(basename "\$OLD")" = "karargah.app" ] || OLD=""
 rm -rf "$work"
 mkdir -p "$work"
 ditto -x -k "${zip.path}" "$work"
@@ -317,6 +323,8 @@ if [ -n "\$NEW" ]; then
     rm -rf "\$TARGET"; mv "\$TARGET.eski" "\$TARGET"
   fi
   xattr -dr com.apple.quarantine "\$TARGET"
+  # Yeni kurulum yerindeyse eski küçük harfli kopyayı kaldır.
+  if [ -d "\$TARGET" ] && [ -n "\$OLD" ] && [ "\$OLD" != "\$TARGET" ]; then rm -rf "\$OLD"; fi
 fi
 open "\$TARGET"
 ''');
