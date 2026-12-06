@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp">
+    <FrameLayout
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="center">
+        <ImageView
+            android:id="@+id/w_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_yuvarlak"
+            android:importantForAccessibility="no" />
+        <TextView
+            android:id="@+id/w_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="✎"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:contentDescription="@string/hizli_not" />
+    </FrameLayout>
+</FrameLayout>

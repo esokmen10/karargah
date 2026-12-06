@@ -55,6 +55,51 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/hizli_not_widget"/>
         </receiver>
+        <receiver
+            android:name=".SimgeWidget"
+            android:exported="false"
+            android:label="@string/w_simge">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_simge"/>
+        </receiver>
+        <receiver
+            android:name=".IslemlerWidget"
+            android:exported="false"
+            android:label="@string/w_islemler">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_islemler"/>
+        </receiver>
+        <receiver
+            android:name=".GorevlerWidget"
+            android:exported="false"
+            android:label="@string/w_gorevler">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.esokmen.karargah.GOREV_ISARETLE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gorevler"/>
+        </receiver>
+        <receiver
+            android:name=".SabitNotWidget"
+            android:exported="false"
+            android:label="@string/w_sabit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sabit"/>
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

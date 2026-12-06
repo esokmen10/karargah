@@ -11,7 +11,7 @@ import java.io.File
 
 /**
  * Başka uygulamalardan paylaşılan içeriği ("Paylaş › Karargâh") ve ana ekrandaki
- * "Hızlı not" kutusundan gelen isteği Flutter tarafına iletir.
+ * widget'lardan gelen istekleri Flutter tarafına iletir; widget verisini saklar.
  */
 class MainActivity : FlutterFragmentActivity() {
     private var channel: MethodChannel? = null
@@ -22,11 +22,17 @@ class MainActivity : FlutterFragmentActivity() {
         pending = parse(intent)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "karargah/paylas").also {
             it.setMethodCallHandler { call, result ->
-                if (call.method == "ilk") {
-                    result.success(pending)
-                    pending = null
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "ilk" -> {
+                        result.success(pending)
+                        pending = null
+                    }
+                    "widgetGuncelle" -> {
+                        (call.arguments as? String)?.let { KarargahWidgets.save(this, it) }
+                        result.success(null)
+                    }
+                    "widgetBekleyenler" -> result.success(KarargahWidgets.takePending(this))
+                    else -> result.notImplemented()
                 }
             }
         }
@@ -42,6 +48,10 @@ class MainActivity : FlutterFragmentActivity() {
         if (intent == null) return null
         return when (intent.action) {
             ACTION_NEW_NOTE -> mapOf("tur" to "yeniNot")
+            KarargahWidgets.ACTION_QUICK -> mapOf("tur" to "hizli")
+            KarargahWidgets.ACTION_PHOTO -> mapOf("tur" to "foto")
+            KarargahWidgets.ACTION_SCAN -> mapOf("tur" to "tara")
+            KarargahWidgets.ACTION_OPEN -> mapOf("tur" to "ac", "not" to intent.getStringExtra("not"))
             Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> {
                 val uris = mutableListOf<Uri>()
                 if (intent.action == Intent.ACTION_SEND) {

@@ -4,8 +4,6 @@ import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:desktop_drop/desktop_drop.dart' show DropTarget;
 import 'package:file_picker/file_picker.dart';
-import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:record/record.dart';
@@ -17,6 +15,7 @@ import '../../data/store.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/karargah_colors.dart';
 import '../common/context_menu.dart';
+import 'capture.dart';
 
 bool get _isAndroid => Platform.isAndroid;
 
@@ -77,27 +76,11 @@ class AttachButton extends StatelessWidget {
             }
           }
         case 'camera':
-          final x = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 85);
-          if (x != null) await store.addAttachmentFile(noteId, x.path, name: _stamp('Foto', 'jpg'));
+          final path = await capturePhoto();
+          if (path != null) await store.addAttachmentFile(noteId, path, name: stampedName('Foto', 'jpg'));
         case 'scan':
-          final scanner = DocumentScanner(
-            options: DocumentScannerOptions(
-              documentFormats: const {DocumentFormat.pdf},
-              mode: ScannerMode.full,
-              isGalleryImport: true,
-              pageLimit: 50,
-            ),
-          );
-          try {
-            final res = await scanner.scanDocument();
-            final pdf = res.pdf?.uri;
-            if (pdf != null) {
-              final path = pdf.startsWith('file://') ? Uri.parse(pdf).toFilePath() : pdf;
-              await store.addAttachmentFile(noteId, path, name: _stamp('Tarama', 'pdf'));
-            }
-          } finally {
-            await scanner.close();
-          }
+          final path = await scanDocument();
+          if (path != null) await store.addAttachmentFile(noteId, path, name: stampedName('Tarama', 'pdf'));
         case 'audio':
           if (!context.mounted) return;
           final path = await showModalBottomSheet<String>(
@@ -107,7 +90,7 @@ class AttachButton extends StatelessWidget {
           );
           if (path != null) {
             final ext = path.toLowerCase().endsWith('.wav') ? 'wav' : 'm4a';
-            await store.addAttachmentFile(noteId, path, name: _stamp('Ses kaydı', ext));
+            await store.addAttachmentFile(noteId, path, name: stampedName('Ses kaydı', ext));
           }
       }
     } catch (e) {
@@ -125,11 +108,6 @@ String _short(Object e) {
   return t.length > 160 ? '${t.substring(0, 160)}…' : t;
 }
 
-String _stamp(String prefix, String ext) {
-  final n = DateTime.now();
-  String two(int v) => v.toString().padLeft(2, '0');
-  return '$prefix ${n.year}-${two(n.month)}-${two(n.day)} ${two(n.hour)}.${two(n.minute)}.$ext';
-}
 
 /// Ses kaydı penceresi: kaydı başlatır, süreyi gösterir, bitince dosya yolunu döndürür.
 class _RecorderSheet extends StatefulWidget {

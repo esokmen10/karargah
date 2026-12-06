@@ -44,7 +44,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final inc = widget.incoming;
     if (inc != null) {
       _incoming = inc.openNote.listen(_openNote);
-      _quick = inc.quickNoteRequests?.listen((_) => _quickNote());
+      _quick = inc.quickNoteRequests.listen((_) => _quickNote());
+      if (inc.pendingQuickNote) {
+        inc.pendingQuickNote = false;
+        WidgetsBinding.instance.addPostFrameCallback((_) => _quickNote());
+      }
       final first = inc.pendingNoteId;
       if (first != null) {
         inc.pendingNoteId = null;
@@ -122,7 +126,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final sync = SyncScope.maybeOf(context);
     if (state == AppLifecycleState.resumed) {
-      sync?.syncNow();
+      // Ana ekran widget'ında işaretlenen görevleri önce uygula, sonra eşitle.
+      final w = widget.incoming?.widgets;
+      if (w == null) {
+        sync?.syncNow();
+      } else {
+        w.applyPendingToggles().whenComplete(() => sync?.syncNow());
+      }
     } else {
       widget.store.flush();
       if (state == AppLifecycleState.paused) {

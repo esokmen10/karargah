@@ -10,6 +10,7 @@ import 'data/store.dart';
 import 'settings/app_settings.dart';
 import 'sync/google_auth.dart';
 import 'sync/sync_controller.dart';
+import 'platform/home_widgets.dart';
 import 'platform/hotkey.dart';
 import 'platform/incoming.dart';
 import 'update/updater.dart';
@@ -43,7 +44,10 @@ Future<void> main() async {
   final updater = UpdateController(beforeRestart: store.flush)..start();
   final quick = GlobalQuickNote();
   unawaited(quick.start());
-  incoming.quickNoteRequests = quick.requests;
+  quick.requests.listen((_) => incoming.requestQuickNote());
+  final widgets = HomeWidgets(store, settings)..start();
+  unawaited(widgets.applyPendingToggles());
+  incoming.widgets = widgets;
   runApp(KarargahApp(settings: settings, store: store, sync: sync, updater: updater, incoming: incoming));
 }
 

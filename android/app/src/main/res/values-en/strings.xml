@@ -2,4 +2,20 @@
 <resources>
     <string name="hizli_not">New note</string>
     <string name="hizli_not_aciklama">Open a new note in Karargâh with one tap</string>
+    <string name="w_simge">Karargâh icon</string>
+    <string name="w_simge_aciklama">New note with one tap</string>
+    <string name="w_islemler">Quick actions</string>
+    <string name="w_islemler_aciklama">Note, quick note, photo and document scan</string>
+    <string name="w_gorevler">Today\'s tasks</string>
+    <string name="w_gorevler_aciklama">Due today and overdue; tap to complete</string>
+    <string name="w_sabit">Pinned note</string>
+    <string name="w_sabit_aciklama">A note of your choice on the home screen</string>
+    <string name="w_not">Note</string>
+    <string name="w_hizli">Quick</string>
+    <string name="w_foto">Photo</string>
+    <string name="w_tara">Scan</string>
+    <string name="w_bugun">Today</string>
+    <string name="w_bos">Nothing due today</string>
+    <string name="w_fazla">more</string>
+    <string name="w_sabit_yok">Open a note › ⋯ › Show on home screen</string>
 </resources>

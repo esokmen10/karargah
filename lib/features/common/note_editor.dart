@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/rendering.dart' show RenderEditable;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/models.dart';
 import '../../data/store.dart';
 import '../../l10n/app_localizations.dart';
+import '../../settings/app_settings.dart' show SettingsScope;
 import '../../theme/karargah_colors.dart';
 import 'dialogs.dart';
 import 'context_menu.dart';
@@ -498,12 +501,27 @@ List<Widget> noteActions(
             await mergeNoteInteractive(context, store, note, onDeleted: onDeleted);
           case 'duplicate':
             store.duplicateNote(note.id);
+          case 'widget':
+            final settings = SettingsScope.of(context);
+            final on = settings.widgetNoteId == note.id;
+            settings.setWidgetNoteId(on ? null : note.id);
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(on ? l.widgetNoteRemoved : l.widgetNoteSet),
+            ));
         }
       },
       itemBuilder: (_) => [
         PopupMenuItem(value: 'pdf', child: ListTile(leading: const Icon(Icons.picture_as_pdf_outlined), title: Text(l.exportPdf))),
         PopupMenuItem(value: 'template', child: ListTile(leading: const Icon(Icons.bookmark_add_outlined), title: Text(l.saveAsTemplate))),
         PopupMenuItem(value: 'duplicate', child: ListTile(leading: const Icon(Icons.copy_outlined), title: Text(l.duplicateNote))),
+        if (Platform.isAndroid)
+          PopupMenuItem(
+            value: 'widget',
+            child: ListTile(
+              leading: const Icon(Icons.widgets_outlined),
+              title: Text(SettingsScope.of(context).widgetNoteId == note.id ? l.widgetNoteOff : l.widgetNoteOn),
+            ),
+          ),
         PopupMenuItem(value: 'merge', child: ListTile(leading: const Icon(Icons.call_merge), title: Text(l.mergeNote))),
         PopupMenuItem(
           value: 'archive',

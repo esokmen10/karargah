@@ -16,8 +16,10 @@ class AppSettings extends ChangeNotifier {
     bool sidebarCollapsed = false,
     bool listCollapsed = false,
     String? lockPinHash,
+    String? widgetNoteId,
     Locale? locale,
   })  : _palette = palette,
+        _widgetNoteId = widgetNoteId,
         _lockPinHash = lockPinHash,
         _sidebarWidth = sidebarWidth,
         _listWidth = listWidth,
@@ -55,6 +57,7 @@ class AppSettings extends ChangeNotifier {
       sidebarCollapsed: j?['sidebarCollapsed'] as bool? ?? false,
       listCollapsed: j?['listCollapsed'] as bool? ?? false,
       lockPinHash: j?['lockPin'] as String?,
+      widgetNoteId: j?['widgetNote'] as String?,
       locale: lang is String && supportedLocales.any((l) => l.languageCode == lang)
           ? Locale(lang)
           : null,
@@ -72,6 +75,7 @@ class AppSettings extends ChangeNotifier {
         'sidebarCollapsed': _sidebarCollapsed,
         'listCollapsed': _listCollapsed,
         if (_lockPinHash != null) 'lockPin': _lockPinHash,
+        if (_widgetNoteId != null) 'widgetNote': _widgetNoteId,
         'language': _locale?.languageCode,
       };
 
@@ -87,7 +91,17 @@ class AppSettings extends ChangeNotifier {
   bool _sidebarCollapsed;
   bool _listCollapsed;
   String? _lockPinHash;
+  String? _widgetNoteId;
   Locale? _locale;
+
+  /// Android ana ekranındaki "Sabit not" widget'ında gösterilen not (sadece bu cihazda).
+  String? get widgetNoteId => _widgetNoteId;
+
+  void setWidgetNoteId(String? v) {
+    if (v == _widgetNoteId) return;
+    _widgetNoteId = v;
+    notifyListeners();
+  }
 
   /// Cihaz kilidi yoksa kilitli klasör için kullanılan şifrenin özeti (sadece bu cihazda).
   String? get lockPinHash => _lockPinHash;

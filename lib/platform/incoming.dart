@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 
 import '../data/store.dart';
+import '../features/attachments/capture.dart';
+import 'home_widgets.dart';
 
 /// Android'den gelen istekler: başka uygulamadan "Paylaş › Karargâh" ve
 /// ana ekrandaki "Hızlı not" kutusu. Her ikisi de bir not açtırır.
@@ -17,8 +19,17 @@ class Incoming {
   final _open = StreamController<String>.broadcast();
   Stream<String> get openNote => _open.stream;
 
-  /// Bilgisayarda genel kısayolla gelen "hızlı not" istekleri.
-  Stream<void>? quickNoteRequests;
+  /// Küçük "hızlı not" kutusunu açtıran istekler: bilgisayarda genel kısayol,
+  /// Android'de ana ekrandaki "Hızlı" düğmesi.
+  final _quick = StreamController<void>.broadcast();
+  Stream<void> get quickNoteRequests => _quick.stream;
+  void requestQuickNote() => _quick.add(null);
+
+  /// Uygulama açılırken gelen "hızlı not" isteği.
+  bool pendingQuickNote = false;
+
+  /// Ana ekran widget'ları (uygulama öne gelince bekleyen işaretlemeleri işlemek için).
+  HomeWidgets? widgets;
 
   /// Uygulama açılırken gelen istek (ekran hazır olunca okunur).
   String? pendingNoteId;
@@ -33,7 +44,13 @@ class Incoming {
     });
     try {
       final first = await _channel.invokeMethod<Map<Object?, Object?>>('ilk');
-      if (first != null) pendingNoteId = await _handle(first.cast<String, Object?>());
+      if (first != null) {
+        if (first['tur'] == 'hizli') {
+          pendingQuickNote = true;
+        } else {
+          pendingNoteId = await _handle(first.cast<String, Object?>());
+        }
+      }
     } catch (_) {}
   }
 
@@ -41,6 +58,28 @@ class Incoming {
   Future<String?> _handle(Map<String, Object?> data) async {
     final kind = data['tur'];
     if (kind == 'yeniNot') return store.createNote(parentId: store.defaultNoteParent).id;
+    if (kind == 'hizli') {
+      requestQuickNote();
+      return null;
+    }
+    if (kind == 'ac') {
+      final n = store.noteById(data['not'] as String?);
+      return n == null || n.isDeleted ? null : n.id;
+    }
+    if (kind == 'foto' || kind == 'tara') {
+      // Ana ekrandan: çek / tara, Hızlı Notlar'da yeni bir nota ekle.
+      final photo = kind == 'foto';
+      try {
+        final path = photo ? await capturePhoto() : await scanDocument();
+        if (path == null) return null;
+        final name = stampedName(photo ? 'Foto' : 'Tarama', photo ? 'jpg' : 'pdf');
+        final n = store.createNote(parentId: store.defaultNoteParent, title: name.substring(0, name.lastIndexOf('.')));
+        await store.addAttachmentFile(n.id, path, name: name);
+        return n.id;
+      } catch (_) {
+        return null;
+      }
+    }
     if (kind != 'paylas') return null;
     final text = (data['metin'] as String? ?? '').trim();
     final subject = (data['konu'] as String? ?? '').trim();
@@ -67,5 +106,8 @@ class Incoming {
     return n.id;
   }
 
-  void dispose() => _open.close();
+  void dispose() {
+    _open.close();
+    _quick.close();
+  }
 }

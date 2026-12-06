@@ -2,4 +2,20 @@
 <resources>
     <string name="hizli_not">Yeni not</string>
     <string name="hizli_not_aciklama">Tek dokunuşla Karargâh\'ta yeni not aç</string>
+    <string name="w_simge">Karargâh simgesi</string>
+    <string name="w_simge_aciklama">Tek dokunuşla yeni not</string>
+    <string name="w_islemler">Hızlı işlemler</string>
+    <string name="w_islemler_aciklama">Not, hızlı not, fotoğraf ve belge tarama</string>
+    <string name="w_gorevler">Bugünün görevleri</string>
+    <string name="w_gorevler_aciklama">Bugün ve gecikmiş görevler; dokununca tamamlanır</string>
+    <string name="w_sabit">Sabit not</string>
+    <string name="w_sabit_aciklama">Seçtiğin bir not ana ekranda</string>
+    <string name="w_not">Not</string>
+    <string name="w_hizli">Hızlı</string>
+    <string name="w_foto">Fotoğraf</string>
+    <string name="w_tara">Tara</string>
+    <string name="w_bugun">Bugün</string>
+    <string name="w_bos">Bugün için görev yok</string>
+    <string name="w_fazla">tane daha</string>
+    <string name="w_sabit_yok">Bir not aç › ⋯ › Ana ekranda göster</string>
 </resources>

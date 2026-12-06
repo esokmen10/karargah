@@ -264,5 +264,9 @@
   "driveCleanDone": "{count} unused files deleted",
   "driveCleanNone": "No unused attachments, all clean",
   "driveCleanFailed": "Couldn't clean up; make sure sync is working first.",
-  "subfolderCount": "{count, plural, =1{1 subfolder} other{{count} subfolders}}"
+  "subfolderCount": "{count, plural, =1{1 subfolder} other{{count} subfolders}}",
+  "widgetNoteOn": "Show on home screen",
+  "widgetNoteOff": "Remove from home screen",
+  "widgetNoteSet": "This note will appear in the \"Pinned note\" widget",
+  "widgetNoteRemoved": "Note removed from home screen"
 }

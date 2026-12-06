@@ -420,5 +420,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "widgetNoteOn": "Ana ekranda göster",
+  "widgetNoteOff": "Ana ekrandan kaldır",
+  "widgetNoteSet": "Bu not \"Sabit not\" widget'ında gösterilecek",
+  "widgetNoteRemoved": "Not ana ekrandan kaldırıldı"
 }
