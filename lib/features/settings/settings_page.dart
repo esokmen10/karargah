@@ -747,9 +747,11 @@ class DrivePage extends StatelessWidget {
             SyncPhase.error => l.driveSyncError,
             _ => last == null ? l.driveConnected : l.driveLastSync(formatWhen(context, last)),
           }),
-          subtitle: r == null
-              ? null
-              : Text(l.driveLastReport(r.uploaded, r.downloaded)),
+          subtitle: sync.phase == SyncPhase.error
+              ? Text(sync.needsReconnect ? l.driveReconnectNeeded : l.driveErrorDetail(sync.errorSummary ?? ''))
+              : r == null
+                  ? null
+                  : Text(l.driveLastReport(r.uploaded, r.downloaded)),
         ),
         const SizedBox(height: 8),
         _DriveUsageBox(sync: sync),
@@ -758,6 +760,12 @@ class DrivePage extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
+            if (sync.needsReconnect)
+              FilledButton.icon(
+                onPressed: sync.signingIn ? null : () => connectGoogle(context, sync),
+                icon: const Icon(Icons.login),
+                label: Text(l.driveReconnect),
+              ),
             FilledButton.tonalIcon(
               onPressed: sync.phase == SyncPhase.syncing ? null : sync.syncNow,
               icon: const Icon(Icons.sync),

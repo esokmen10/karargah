@@ -268,5 +268,9 @@
   "widgetNoteOn": "Show on home screen",
   "widgetNoteOff": "Remove from home screen",
   "widgetNoteSet": "This note will appear in the \"Pinned note\" widget",
-  "widgetNoteRemoved": "Note removed from home screen"
+  "widgetNoteRemoved": "Note removed from home screen",
+  "syncReconnectDetail": "Google session expired, tap to reconnect",
+  "driveReconnectNeeded": "Your Google session has expired. Tap \"Reconnect\"; your notes are not affected.",
+  "driveReconnect": "Reconnect",
+  "driveErrorDetail": "Error: {detail}"
 }

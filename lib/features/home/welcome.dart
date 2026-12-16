@@ -154,7 +154,11 @@ class SyncStatus extends StatelessWidget {
           l.syncedAt,
           sync?.lastSyncedAt == null ? '' : formatWhen(context, sync!.lastSyncedAt!),
         ),
-      SyncPhase.error => (Icons.cloud_off_outlined, l.syncFailed, l.syncFailedDetail),
+      SyncPhase.error => (
+          Icons.cloud_off_outlined,
+          l.syncFailed,
+          sync != null && sync.needsReconnect ? l.syncReconnectDetail : l.syncFailedDetail,
+        ),
     };
 
     return Material(
@@ -168,7 +172,7 @@ class SyncStatus extends StatelessWidget {
         onTap: sync == null
             ? null
             : sync.isConnected
-                ? sync.syncNow
+                ? (sync.needsReconnect ? () => connectGoogle(context, sync) : sync.syncNow)
                 : sync.canSignIn && !sync.signingIn
                     ? () => connectGoogle(context, sync)
                     : null,

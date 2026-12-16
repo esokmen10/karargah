@@ -83,6 +83,31 @@ class SyncController extends ChangeNotifier {
     }
   }
 
+  /// Google oturumunun süresi dolmuş ya da izin geri alınmış: yeniden bağlanmak gerekir.
+  bool get needsReconnect {
+    if (phase != SyncPhase.error || lastError == null) return false;
+    final e = '$lastError'.toLowerCase();
+    return const [
+      'invalid_grant',
+      'invalid_token',
+      'unauthorized',
+      'unauthenticated',
+      'status: 401',
+      'statuscode: 401',
+      'refresh',
+      'access was denied',
+      'token has been expired',
+    ].any(e.contains);
+  }
+
+  /// Kullanıcıya gösterilecek kısa hata açıklaması.
+  String? get errorSummary {
+    final e = lastError;
+    if (phase != SyncPhase.error || e == null) return null;
+    final s = '$e'.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return s.length > 180 ? '${s.substring(0, 180)}…' : s;
+  }
+
   Future<void> signOut() async {
     disconnect();
     await auth?.signOut();

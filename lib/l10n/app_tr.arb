@@ -424,5 +424,16 @@
   "widgetNoteOn": "Ana ekranda göster",
   "widgetNoteOff": "Ana ekrandan kaldır",
   "widgetNoteSet": "Bu not \"Sabit not\" widget'ında gösterilecek",
-  "widgetNoteRemoved": "Not ana ekrandan kaldırıldı"
+  "widgetNoteRemoved": "Not ana ekrandan kaldırıldı",
+  "syncReconnectDetail": "Google oturumu yenilenmeli, dokun",
+  "driveReconnectNeeded": "Google oturumunun süresi dolmuş. \"Yeniden bağlan\"a basın; notlarınız etkilenmez.",
+  "driveReconnect": "Yeniden bağlan",
+  "driveErrorDetail": "Hata: {detail}",
+  "@driveErrorDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  }
 }
