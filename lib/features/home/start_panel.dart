@@ -232,7 +232,12 @@ class _Box extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: c.accent),
               const SizedBox(width: 8),
-              Text(title, style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+              Expanded(
+                child: Text(title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -277,7 +282,10 @@ class _Row extends StatelessWidget {
             ),
             if (trailing != null) ...[
               const SizedBox(width: 8),
-              Text(trailing!, style: TextStyle(color: c.textMuted, fontSize: 12)),
+              Flexible(
+                flex: 0,
+                child: Text(trailing!, maxLines: 1, style: TextStyle(color: c.textMuted, fontSize: 12)),
+              ),
             ],
           ],
         ),
