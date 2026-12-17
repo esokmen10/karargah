@@ -48,4 +48,28 @@ void main() {
     expect(enter('1. süt', after: '\nsonra').text, '1. süt\n2. \nsonra');
     expect(enter('2026. yıl').text, '2026. yıl\n');
   });
+
+  group('Satır başı büyük harf', () {
+    const f = SentenceStartFormatter();
+    TextEditingValue type(String before, String ch) {
+      final old = TextEditingValue(text: before, selection: TextSelection.collapsed(offset: before.length));
+      final nv = TextEditingValue(text: before + ch, selection: TextSelection.collapsed(offset: before.length + 1));
+      return f.formatEditUpdate(old, nv);
+    }
+
+    test('Enter sonrası ilk harf büyür, Türkçe i → İ', () {
+      expect(type('Merhaba\n', 'd').text, 'Merhaba\nD');
+      expect(type('Merhaba\n', 'i').text, 'Merhaba\nİ');
+      expect(type('', 'a').text, 'A');
+    });
+    test('Madde işaretinden sonra da büyür', () {
+      expect(type('- ', 'e').text, '- E');
+      expect(type('2. ', 'ş').text, '2. Ş');
+      expect(type('- [ ] ', 'a').text, '- [ ] A');
+    });
+    test('Satır ortasında dokunmaz', () {
+      expect(type('Merhaba d', 'u').text, 'Merhaba du');
+      expect(type('Merhaba\n', '1').text, 'Merhaba\n1');
+    });
+  });
 }

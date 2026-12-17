@@ -103,6 +103,10 @@ class AttachButton extends StatelessWidget {
   }
 }
 
+/// Ses kaydı başlatır; kaydı nota ek olarak ekler (not ekranındaki mikrofon düğmesi).
+Future<void> recordAudioInto(BuildContext context, KarargahStore store, String noteId) =>
+    AttachButton(store: store, noteId: noteId)._run(context, 'audio');
+
 /// Hatanın kısa açıklaması (sorunu bulabilmek için ekranda gösterilir).
 String _short(Object e) {
   final t = e.toString().replaceAll('\n', ' ');

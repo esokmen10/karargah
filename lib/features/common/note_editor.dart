@@ -213,6 +213,14 @@ class _NoteEditorState extends State<NoteEditor> {
               trailing: [
                 AttachButton(store: widget.store, noteId: n.id),
                 IconButton(
+                  tooltip: l.attachAudio,
+                  visualDensity: VisualDensity.compact,
+                  iconSize: 20,
+                  color: c.textMuted,
+                  icon: const Icon(Icons.mic_none),
+                  onPressed: () => recordAudioInto(context, widget.store, n.id),
+                ),
+                IconButton(
                   tooltip: l.findInNote,
                   visualDensity: VisualDensity.compact,
                   iconSize: 20,
@@ -295,7 +303,8 @@ class _NoteEditorState extends State<NoteEditor> {
                   widget.store.updateNoteText(n.id, body: next.text);
                 }
               },
-              inputFormatters: const [ListContinuationFormatter()],
+              inputFormatters: const [ListContinuationFormatter(), SentenceStartFormatter()],
+              textCapitalization: TextCapitalization.sentences,
               style: text.bodyLarge?.copyWith(height: 1.55, color: c.text),
               decoration: InputDecoration(
                 hintText: l.bodyHint,

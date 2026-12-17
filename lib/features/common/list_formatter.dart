@@ -70,3 +70,33 @@ class ListContinuationFormatter extends TextInputFormatter {
     );
   }
 }
+
+
+/// Satır başında yazılan ilk harfi büyütür (Enter'dan sonra, notun başında ve
+/// "- ", "1. ", "- [ ] " gibi madde işaretlerinden sonra). Türkçe i → İ.
+class SentenceStartFormatter extends TextInputFormatter {
+  const SentenceStartFormatter();
+
+  static final _prefix = RegExp(r'^\s*(([-*•]\s)?\[[ xX]\]\s|[-*•]\s|\d{1,3}[.)]\s|[a-zA-Z][.)]\s)?$');
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final text = newValue.text;
+    final sel = newValue.selection;
+    if (!sel.isValid || !sel.isCollapsed) return newValue;
+    final at = sel.baseOffset;
+    if (text.length != oldValue.text.length + 1 || at < 1) return newValue;
+    if (text.substring(0, at - 1) + text.substring(at) != oldValue.text) return newValue;
+    final ch = text[at - 1];
+    final up = switch (ch) {
+      'i' => 'İ',
+      'ı' => 'I',
+      _ => ch.toUpperCase(),
+    };
+    if (up == ch || up.length != 1) return newValue;
+    final lineStart = at < 2 ? 0 : text.lastIndexOf('\n', at - 2) + 1;
+    final before = text.substring(lineStart, at - 1);
+    if (!_prefix.hasMatch(before)) return newValue;
+    return newValue.copyWith(text: text.replaceRange(at - 1, at, up));
+  }
+}
