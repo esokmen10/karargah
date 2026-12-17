@@ -60,12 +60,12 @@ class SpellService {
     return lang == 'en' ? 'en-US' : 'tr-TR';
   }
 
-  /// Kısaltmalar (KHO), sayı içerenler, adresler ve kullanıcının sözlüğündekiler işaretlenmez.
+  /// Kısaltmalar (NATO), sayı içerenler, adresler ve kullanıcının sözlüğündekiler işaretlenmez.
   static bool shouldSkip(String word, Set<String> ignore) {
     if (word.length < 2) return true;
     if (RegExp(r'\d').hasMatch(word)) return true;
     if (word.contains('/') || word.contains('@') || word.contains('_')) return true;
-    // "FYO'da" gibi: kesme işaretinden önceki kısma bak.
+    // "NATO'da" gibi: kesme işaretinden önceki kısma bak.
     final stem = word.split(RegExp("['’]")).first;
     final letters = stem.replaceAll(RegExp(r'[^A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]'), '');
     if (letters.length >= 2 && letters == upperTr(letters)) return true;
