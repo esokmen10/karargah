@@ -65,7 +65,9 @@ class SpellService {
     if (word.length < 2) return true;
     if (RegExp(r'\d').hasMatch(word)) return true;
     if (word.contains('/') || word.contains('@') || word.contains('_')) return true;
-    final letters = word.replaceAll(RegExp(r'[^A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]'), '');
+    // "FYO'da" gibi: kesme işaretinden önceki kısma bak.
+    final stem = word.split(RegExp("['’]")).first;
+    final letters = stem.replaceAll(RegExp(r'[^A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]'), '');
     if (letters.length >= 2 && letters == upperTr(letters)) return true;
     return ignore.contains(lowerTr(word));
   }
