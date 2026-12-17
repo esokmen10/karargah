@@ -53,6 +53,23 @@ String formatWhen(BuildContext context, DateTime when) {
   return '${_two(local.day)}.${_two(local.month)}.${local.year}';
 }
 
+/// Liste için kısa tarih: bugünse saat ("14:20"), bu yıl ise "6 Ara", değilse "06.12.2025".
+String formatWhenShort(BuildContext context, DateTime when) {
+  final local = when.toLocal();
+  final now = DateTime.now();
+  if (local.year == now.year && local.month == now.month && local.day == now.day) {
+    return '${_two(local.hour)}:${_two(local.minute)}';
+  }
+  if (local.year == now.year) {
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    const tr = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+    const enM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final m = (en ? enM : tr)[local.month - 1];
+    return en ? '$m ${local.day}' : '${local.day} $m';
+  }
+  return '${_two(local.day)}.${_two(local.month)}.${local.year}';
+}
+
 String noteTitle(BuildContext context, Note n) => n.title.trim().isEmpty
     ? AppLocalizations.of(context).untitledNote
     : n.title.trim();

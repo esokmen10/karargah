@@ -41,8 +41,9 @@ class NoteTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final snippet = note.body.trim().replaceAll(RegExp(r'\s+'), ' ');
+    // Sıkı görünüm: tarih başlığın yanında, önizleme tek satır; alt satırda yalnız
+    // görev sayısı ve (Tüm notlar / aramada) konum.
     final meta = <String>[
-      formatWhen(context, note.updatedAt),
       if (note.tasks.isNotEmpty) '${l.navTasks} ${note.doneCount}/${note.tasks.length}',
       if (showPath) store.pathLabel(note.parentId).isEmpty
           ? l.noLocation
@@ -59,15 +60,15 @@ class NoteTile extends StatelessWidget {
         onOpenSide: onOpenSide,
       ),
       child: Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Material(
         color: selected ? c.surface : Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           side: BorderSide(color: selected ? c.accent : c.border),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           // Cmd+tık (Mac) / Ctrl+tık (Windows): notu yan yana aç.
           onTap: () {
             final k = HardwareKeyboard.instance;
@@ -78,40 +79,49 @@ class NoteTile extends StatelessWidget {
             }
           },
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
+                    if (note.pinned) ...[
+                      Icon(Icons.push_pin, size: 14, color: c.accent, semanticLabel: l.pin),
+                      const SizedBox(width: 4),
+                    ],
                     Expanded(
                       child: Text(
                         noteTitle(context, note),
-                        maxLines: 2,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600, color: c.text),
                       ),
                     ),
-                    if (note.pinned)
-                      Icon(Icons.push_pin, size: 16, color: c.accent, semanticLabel: l.pin),
+                    const SizedBox(width: 8),
+                    Text(
+                      formatWhenShort(context, note.updatedAt),
+                      style: text.labelSmall?.copyWith(color: c.textMuted),
+                    ),
                   ],
                 ),
                 if (snippet.isNotEmpty) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   Text(
                     snippet,
-                    maxLines: 2,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: text.bodySmall?.copyWith(color: c.textMuted, height: 1.4),
+                    style: text.bodySmall?.copyWith(color: c.textMuted, height: 1.35),
                   ),
                 ],
-                const SizedBox(height: 6),
-                Text(
-                  meta.join(' · '),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.labelSmall?.copyWith(color: c.textMuted),
-                ),
+                if (meta.isNotEmpty) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    meta.join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.labelSmall?.copyWith(color: c.textMuted.withValues(alpha: 0.8), fontSize: 10.5),
+                  ),
+                ],
               ],
             ),
           ),

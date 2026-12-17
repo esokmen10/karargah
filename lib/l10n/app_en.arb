@@ -275,5 +275,21 @@
   "driveErrorDetail": "Error: {detail}",
   "spellAddToDictionary": "Add to dictionary",
   "recordingSaving": "Saving…",
-  "playFromStamp": "Play recording from {time}"
+  "playFromStamp": "Play recording from {time}",
+  "startMorning": "Good morning",
+  "startDay": "Good afternoon",
+  "startEvening": "Good evening",
+  "startNight": "Good night",
+  "startSummary": "{date} · {notes} notes · {tasks} tasks today",
+  "startToday": "Today",
+  "startNoTasks": "Nothing due today",
+  "startMore": "+{count} more",
+  "startRecent": "Recently edited",
+  "startNoNotes": "No notes yet",
+  "startQuick": "Quick",
+  "startNewNote": "New note",
+  "startFromTemplate": "From template",
+  "startSearch": "Search",
+  "startLibraries": "Libraries",
+  "startPinned": "Pinned notes"
 }

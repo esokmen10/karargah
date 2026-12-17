@@ -12,6 +12,7 @@ import '../common/lists.dart';
 import '../common/note_editor.dart';
 import '../../platform/lock.dart';
 import 'home_controller.dart';
+import 'start_panel.dart';
 import '../settings/settings_page.dart';
 import 'welcome.dart';
 
@@ -143,10 +144,7 @@ class DesktopLayout extends StatelessWidget {
                                 if (r != null) _handleCreated(r);
                               },
                             )
-                          : EmptyMessage(
-                              AppLocalizations.of(context).noNoteSelected,
-                              icon: Icons.description_outlined,
-                            ),
+                          : StartPanel(store: store, home: home, settings: settings, onCreated: _handleCreated),
                 ),
               ),
             ],
@@ -284,8 +282,10 @@ class _SidebarRail extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             item(Icons.description_outlined, l.navAllNotes, home.view == HomeView.allNotes, home.showAllNotes),
-            item(Icons.inbox_outlined, l.navInbox, home.view == HomeView.inbox, home.showInbox,
-                count: store.inboxNotes.length),
+            // Gelen kutusu yalnız içinde bir şey varken görünür.
+            if (store.inboxNotes.isNotEmpty || home.view == HomeView.inbox)
+              item(Icons.inbox_outlined, l.navInbox, home.view == HomeView.inbox, home.showInbox,
+                  count: store.inboxNotes.length),
             item(Icons.check_box_outlined, l.navTasks, home.view == HomeView.tasks, home.showTasks,
                 count: store.openTaskCount),
             item(Icons.archive_outlined, l.navArchive, home.view == HomeView.archive, home.showArchive),
@@ -447,6 +447,7 @@ class _Sidebar extends StatelessWidget {
                   navItem(Icons.description_outlined, l.navAllNotes, home.view == HomeView.allNotes,
                       home.showAllNotes,
                       badge: '${store.activeNotes.length}'),
+                  if (store.inboxNotes.isNotEmpty || home.view == HomeView.inbox)
                   DragTarget<DragItem>(
                     onWillAcceptWithDetails: (d) => d.data.noteId != null,
                     onAcceptWithDetails: (d) => store.moveNote(d.data.noteId!, null),

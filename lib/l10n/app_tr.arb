@@ -445,5 +445,41 @@
         "type": "String"
       }
     }
-  }
+  },
+  "startMorning": "Günaydın",
+  "startDay": "İyi günler",
+  "startEvening": "İyi akşamlar",
+  "startNight": "İyi geceler",
+  "startSummary": "{date} · {notes} not · bugün {tasks} görev",
+  "@startSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "notes": {
+        "type": "int"
+      },
+      "tasks": {
+        "type": "int"
+      }
+    }
+  },
+  "startToday": "Bugün",
+  "startNoTasks": "Bugün için görev yok",
+  "startMore": "+{count} görev daha",
+  "@startMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startRecent": "Son düzenlenenler",
+  "startNoNotes": "Henüz not yok",
+  "startQuick": "Hızlı",
+  "startNewNote": "Yeni not",
+  "startFromTemplate": "Şablondan",
+  "startSearch": "Ara",
+  "startLibraries": "Kitaplıklar",
+  "startPinned": "Sabitlenmiş notlar"
 }
