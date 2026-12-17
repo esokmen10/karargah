@@ -101,11 +101,14 @@ void main() {
     expect(back.locale, const Locale('en'));
     final empty = AppSettings.fromJson(null);
     expect(empty.palette, 'auto');
-    expect(empty.font, 'system');
+    expect(empty.font, 'times');
     expect(empty.textScale, 1.0);
     // Eski sürümün kaydı
     expect(AppSettings.fromJson({'theme': 'dark'}).palette, 'night');
-    expect(AppSettings.fromJson({'palette': 'yok', 'font': 'yok'}).font, 'system');
+    expect(AppSettings.fromJson({'palette': 'yok', 'font': 'yok', 'fontTimes': true}).font, 'system');
+    // 1.1.4'e geçişte bir kereliğine Times New Roman
+    expect(AppSettings.fromJson({'font': 'inter'}).font, 'times');
+    expect(AppSettings.fromJson({'font': 'inter', 'fontTimes': true}).font, 'inter');
   });
 
   test("Desteklenmeyen cihaz dili Türkçe'ye düşer", () {

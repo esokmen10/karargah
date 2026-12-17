@@ -76,6 +76,7 @@ class FontChoice {
 
 const fontChoices = <FontChoice>[
   FontChoice('system', null, ''),
+  FontChoice('times', 'Tinos', 'Times New Roman'),
   FontChoice('inter', 'Inter', 'Inter'),
   FontChoice('nunito', 'Nunito', 'Nunito'),
   FontChoice('lora', 'Lora', 'Lora'),

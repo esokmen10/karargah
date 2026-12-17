@@ -7,7 +7,7 @@ import '../theme/choices.dart';
 class AppSettings extends ChangeNotifier {
   AppSettings({
     String palette = autoPalette,
-    String font = 'system',
+    String font = 'times',
     double textScale = 1.0,
     CustomColors custom = CustomColors.initial,
     String sort = 'updated',
@@ -44,7 +44,8 @@ class AppSettings extends ChangeNotifier {
     if (palette != autoPalette && palette != customPalette && paletteById(palette) == null) {
       palette = autoPalette;
     }
-    var font = j?['font'] as String? ?? 'system';
+    // 1.1.4: yazı tipi bir kereliğine Times New Roman'a geçer (sonra istenen seçilebilir).
+    var font = j?['fontTimes'] == true ? (j?['font'] as String? ?? 'times') : 'times';
     if (!fontChoices.any((f) => f.id == font)) font = 'system';
     final scale = (j?['textScale'] as num?)?.toDouble() ?? 1.0;
     final lang = j?['language'];
@@ -70,6 +71,7 @@ class AppSettings extends ChangeNotifier {
   Map<String, Object?> toJson() => {
         'palette': _palette,
         'font': _font,
+        'fontTimes': true,
         'textScale': _textScale,
         'custom': _custom.toJson(),
         'sort': _sort,
