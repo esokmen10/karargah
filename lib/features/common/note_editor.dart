@@ -9,6 +9,7 @@ import '../../data/models.dart';
 import '../../data/store.dart';
 import '../../l10n/app_localizations.dart';
 import '../../platform/spell.dart';
+import '../attachments/recording.dart';
 import '../../settings/app_settings.dart' show SettingsScope;
 import '../../theme/karargah_colors.dart';
 import 'dialogs.dart';
@@ -297,13 +298,19 @@ class _NoteEditorState extends State<NoteEditor> {
               onChanged: (v) => widget.store.updateNoteText(n.id, body: v),
               trailing: [
                 AttachButton(store: widget.store, noteId: n.id),
-                IconButton(
-                  tooltip: l.attachAudio,
-                  visualDensity: VisualDensity.compact,
-                  iconSize: 20,
-                  color: c.textMuted,
-                  icon: const Icon(Icons.mic_none),
-                  onPressed: () => recordAudioInto(context, widget.store, n.id),
+                ListenableBuilder(
+                  listenable: RecordingController.instance,
+                  builder: (context, _) {
+                    final on = RecordingController.instance.isRecordingFor(n.id);
+                    return IconButton(
+                      tooltip: on ? l.attachStopSave : l.attachAudio,
+                      visualDensity: VisualDensity.compact,
+                      iconSize: 20,
+                      color: on ? const Color(0xFFE5484D) : c.textMuted,
+                      icon: Icon(on ? Icons.stop_circle_outlined : Icons.mic_none),
+                      onPressed: () => recordAudioInto(context, widget.store, n.id),
+                    );
+                  },
                 ),
                 IconButton(
                   tooltip: l.findInNote,

@@ -436,5 +436,6 @@
       }
     }
   },
-  "spellAddToDictionary": "Sözlüğe ekle"
+  "spellAddToDictionary": "Sözlüğe ekle",
+  "recordingSaving": "Kaydediliyor…"
 }

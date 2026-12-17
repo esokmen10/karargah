@@ -7,7 +7,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:material_ui/material_ui.dart';
 import 'package:open_filex/open_filex.dart';
-import 'package:record/record.dart';
 import 'package:share_plus/share_plus.dart' show SharePlus, ShareParams;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -17,6 +16,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/karargah_colors.dart';
 import '../common/context_menu.dart';
 import 'capture.dart';
+import 'recording.dart';
 
 bool get _isAndroid => Platform.isAndroid;
 
@@ -83,15 +83,11 @@ class AttachButton extends StatelessWidget {
           final path = await scanDocument();
           if (path != null) await store.addAttachmentFile(noteId, path, name: stampedName('Tarama', 'pdf'));
         case 'audio':
-          if (!context.mounted) return;
-          final path = await showModalBottomSheet<String>(
-            context: context,
-            isDismissible: false,
-            builder: (_) => const _RecorderSheet(),
-          );
-          if (path != null) {
-            final ext = path.toLowerCase().endsWith('.wav') ? 'wav' : 'm4a';
-            await store.addAttachmentFile(noteId, path, name: stampedName('Ses kaydı', ext));
+          final rc = RecordingController.instance;
+          if (rc.isRecordingFor(noteId)) {
+            await rc.stop(keep: true);
+          } else {
+            await rc.start(store, noteId);
           }
       }
     } catch (e) {
@@ -115,121 +111,6 @@ String _short(Object e) {
 
 
 /// Ses kaydı penceresi: kaydı başlatır, süreyi gösterir, bitince dosya yolunu döndürür.
-class _RecorderSheet extends StatefulWidget {
-  const _RecorderSheet();
-
-  @override
-  State<_RecorderSheet> createState() => _RecorderSheetState();
-}
-
-class _RecorderSheetState extends State<_RecorderSheet> {
-  final _rec = AudioRecorder();
-  final _watch = Stopwatch();
-  Timer? _tick;
-  String? _error;
-  String? _detail;
-  bool _started = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _start();
-  }
-
-  Future<void> _start() async {
-    try {
-      if (!await _rec.hasPermission()) {
-        setState(() => _error = 'izin');
-        return;
-      }
-      final dir = await Directory.systemTemp.createTemp('karargah-ses');
-      try {
-        await _rec.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: '${dir.path}/kayit.m4a');
-      } catch (_) {
-        // Bazı cihazlarda AAC kodlayıcı açılamıyor; o zaman WAV olarak kaydet.
-        await _rec.start(const RecordConfig(encoder: AudioEncoder.wav), path: '${dir.path}/kayit.wav');
-      }
-      _watch.start();
-      _tick = Timer.periodic(const Duration(milliseconds: 250), (_) => setState(() {}));
-      setState(() => _started = true);
-    } catch (e) {
-      setState(() {
-        _error = 'hata';
-        _detail = _short(e);
-      });
-    }
-  }
-
-  Future<void> _finish(bool keep) async {
-    _tick?.cancel();
-    _watch.stop();
-    String? path;
-    try {
-      path = await _rec.stop();
-    } catch (_) {}
-    if (!mounted) return;
-    Navigator.of(context).pop(keep ? path : null);
-  }
-
-  @override
-  void dispose() {
-    _tick?.cancel();
-    _rec.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final c = KarargahColors.of(context);
-    final e = _watch.elapsed;
-    final time = '${e.inMinutes.toString().padLeft(2, '0')}:${(e.inSeconds % 60).toString().padLeft(2, '0')}';
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.mic, size: 40, color: _error == null ? c.accent : c.textMuted),
-            const SizedBox(height: 12),
-            Text(
-              _error == 'izin'
-                  ? l.attachMicDenied
-                  : _error != null
-                      ? l.attachFailed
-                      : (_started ? time : '…'),
-              style: Theme.of(context).textTheme.headlineSmall,
-              textAlign: TextAlign.center,
-            ),
-            if (_detail != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  _detail!,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12, color: c.textMuted),
-                ),
-              ),
-            const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                TextButton(onPressed: () => _finish(false), child: Text(l.cancel)),
-                const SizedBox(width: 12),
-                FilledButton.icon(
-                  onPressed: _started ? () => _finish(true) : null,
-                  icon: const Icon(Icons.stop),
-                  label: Text(l.attachStopSave),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// Notun altındaki ekler bölümü.
 class AttachmentsSection extends StatelessWidget {
   const AttachmentsSection({super.key, required this.store, required this.note});

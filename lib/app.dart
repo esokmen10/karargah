@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 
 import 'data/store.dart';
+import 'features/attachments/recording.dart';
 import 'features/home/home_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'settings/app_settings.dart';
@@ -61,7 +62,7 @@ class KarargahApp extends StatelessWidget {
             final base = mq.textScaler.scale(100) / 100;
             return MediaQuery(
               data: mq.copyWith(textScaler: TextScaler.linear(base * settings.textScale)),
-              child: child!,
+              child: RecordingOverlay(child: child!),
             );
           },
           locale: settings.locale,
