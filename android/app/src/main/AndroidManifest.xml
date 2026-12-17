@@ -3,6 +3,9 @@
     <!-- Uygulama içinden yeni sürümü kurabilmek için -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <!-- Nota ses kaydı eklemek için -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <!-- Kilitli klasörü parmak iziyle açmak için -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
@@ -44,6 +47,10 @@
             </intent-filter>
         </activity>
         <!-- Ana ekrandaki "Yeni not" kutusu -->
+        <service
+            android:name=".KayitServisi"
+            android:exported="false"
+            android:foregroundServiceType="microphone"/>
         <receiver
             android:name=".HizliNotWidget"
             android:exported="false"

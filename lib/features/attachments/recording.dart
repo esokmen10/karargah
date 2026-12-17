@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:record/record.dart';
 
@@ -64,6 +65,7 @@ class RecordingController extends ChangeNotifier {
       _tick = Timer.periodic(const Duration(milliseconds: 500), (_) => notifyListeners());
       phase = RecordingPhase.recording;
       notifyListeners();
+      _android('kayitBasladi');
     } catch (e) {
       final t = e.toString().replaceAll('\n', ' ');
       _fail(t.length > 140 ? '${t.substring(0, 140)}…' : t);
@@ -116,7 +118,15 @@ class RecordingController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Android: kayıt sürerken uygulamayı ön planda tutan bildirim servisi.
+  static const _channel = MethodChannel('karargah/paylas');
+  void _android(String method) {
+    if (!Platform.isAndroid) return;
+    unawaited(_channel.invokeMethod<void>(method).catchError((_) {}));
+  }
+
   void _cleanup() {
+    _android('kayitBitti');
     _tick?.cancel();
     _tick = null;
     _watch.stop();

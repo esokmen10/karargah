@@ -18,4 +18,7 @@
     <string name="w_bos">Nothing due today</string>
     <string name="w_fazla">more</string>
     <string name="w_sabit_yok">Open a note › ⋯ › Show on home screen</string>
+    <string name="kayit_kanal">Voice recording</string>
+    <string name="kayit_baslik">Karargâh is recording</string>
+    <string name="kayit_metin">Open Karargâh to stop the recording</string>
 </resources>

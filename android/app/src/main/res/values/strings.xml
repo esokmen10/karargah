@@ -18,4 +18,7 @@
     <string name="w_bos">Bugün için görev yok</string>
     <string name="w_fazla">tane daha</string>
     <string name="w_sabit_yok">Bir not aç › ⋯ › Ana ekranda göster</string>
+    <string name="kayit_kanal">Ses kaydı</string>
+    <string name="kayit_baslik">Karargâh ses kaydediyor</string>
+    <string name="kayit_metin">Kaydı bitirmek için Karargâh\'ı aç</string>
 </resources>

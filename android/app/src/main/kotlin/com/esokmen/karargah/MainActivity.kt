@@ -33,6 +33,14 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success(null)
                     }
                     "widgetBekleyenler" -> result.success(KarargahWidgets.takePending(this))
+                    "kayitBasladi" -> {
+                        try { KayitServisi.start(this) } catch (e: Exception) {}
+                        result.success(null)
+                    }
+                    "kayitBitti" -> {
+                        try { KayitServisi.stop(this) } catch (e: Exception) {}
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }
