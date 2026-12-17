@@ -70,10 +70,11 @@ class AppMark extends StatelessWidget {
 }
 
 class _MarkPainter extends CustomPainter {
-  static const _mint = Color(0xFFDDEFEA);
-  static const _teal = Color(0xFF0F6B5C);
-  static const _mid = Color(0xFF5FA899);
-  static const _light = Color(0xFFB7DDD3);
+  static const _mint = Color(0xFFCFEDE4);
+  static const _teal = Color(0xFF0A4A40);
+  static const _mid = Color(0xFFE58C7C);
+  static const _light = Color(0xFFEADFD2);
+  static const _lead = Color(0xFF1C2622);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -84,7 +85,7 @@ class _MarkPainter extends CustomPainter {
     );
     // Kalemi ortalayıp biraz büyüt (simge dosyalarıyla aynı oran).
     canvas.translate(33, 31);
-    canvas.scale(1.2);
+    canvas.scale(1.35);
     canvas.translate(-33, -31);
     Path poly(List<Offset> pts) => Path()..addPolygon(pts, true);
     canvas.drawPath(
@@ -94,6 +95,10 @@ class _MarkPainter extends CustomPainter {
     canvas.drawPath(
       poly(const [Offset(20.5, 36.5), Offset(27.5, 43.5), Offset(18, 46)]),
       Paint()..color = _light,
+    );
+    canvas.drawPath(
+      poly(const [Offset(18.9, 42.6), Offset(18, 46), Offset(21.4, 44.9)]),
+      Paint()..color = _lead,
     );
     final eraser = Path()
       ..moveTo(38.5, 18.5)
