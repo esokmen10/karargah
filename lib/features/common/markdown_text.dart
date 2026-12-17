@@ -18,6 +18,9 @@ class MarkdownController extends TextEditingController {
 
   /// Not içinde arama: bulunan yerlerin başlangıçları, uzunluk ve seçili olanın sırası.
   List<int> matches = const [];
+
+  /// Yazım denetiminin işaretlediği kelimeler: (başlangıç, uzunluk).
+  List<(int, int)> misspelled = const [];
   int matchLength = 0;
   int currentMatch = -1;
 
@@ -77,13 +80,37 @@ class MarkdownController extends TextEditingController {
       _line(lines[i], base, children);
       if (i < lines.length - 1) children.add(TextSpan(text: '\n', style: base));
     }
-    return TextSpan(style: base, children: matches.isEmpty ? children : _highlight(children));
+    final underlined = misspelled.isEmpty ? children : _underline(children);
+    return TextSpan(style: base, children: matches.isEmpty ? underlined : _highlight(underlined));
   }
 
+  /// Arama sonuçlarını sarı (seçili olanı turuncu) zeminle boyar.
   /// Arama sonuçlarını sarı (seçili olanı turuncu) zeminle boyar.
   List<InlineSpan> _highlight(List<InlineSpan> spans) {
     const other = Color(0x66FFD54F);
     const current = Color(0xCCFF9800);
+    return _decorate(spans, [
+      for (var k = 0; k < matches.length; k++)
+        (matches[k], matches[k] + matchLength,
+            (TextStyle st) => st.copyWith(backgroundColor: k == currentMatch ? current : other)),
+    ]);
+  }
+
+  /// Yazım hatalarının altını kırmızı dalgalı çizgiyle çizer.
+  List<InlineSpan> _underline(List<InlineSpan> spans) {
+    TextStyle wavy(TextStyle st) => st.copyWith(
+          decoration: TextDecoration.underline,
+          decorationStyle: TextDecorationStyle.wavy,
+          decorationColor: const Color(0xFFE5484D),
+          decorationThickness: 1.4,
+        );
+    return _decorate(spans, [for (final (a, b) in misspelled) (a, a + b, wavy)]);
+  }
+
+  /// Düz metin parçalarını verilen aralıklarda böler ve o aralıklara stil uygular.
+  static List<InlineSpan> _decorate(
+      List<InlineSpan> spans, List<(int, int, TextStyle Function(TextStyle))> ranges) {
+    if (ranges.isEmpty) return spans;
     final out = <InlineSpan>[];
     var offset = 0;
     for (final sp in spans) {
@@ -94,15 +121,12 @@ class MarkdownController extends TextEditingController {
       final t = sp.text!;
       final start = offset, end = offset + t.length;
       var cut = 0;
-      for (var k = 0; k < matches.length; k++) {
-        final ms = matches[k], me = ms + matchLength;
-        if (me <= start || ms >= end) continue;
-        final a = (ms - start).clamp(0, t.length), b = (me - start).clamp(0, t.length);
+      for (final (rs, re, fn) in ranges) {
+        if (re <= start || rs >= end) continue;
+        final a = (rs - start).clamp(cut, t.length), b = (re - start).clamp(cut, t.length);
+        if (b <= a) continue;
         if (a > cut) out.add(TextSpan(text: t.substring(cut, a), style: sp.style));
-        out.add(TextSpan(
-          text: t.substring(a, b),
-          style: (sp.style ?? const TextStyle()).copyWith(backgroundColor: k == currentMatch ? current : other),
-        ));
+        out.add(TextSpan(text: t.substring(a, b), style: fn(sp.style ?? const TextStyle())));
         cut = b;
       }
       if (cut < t.length) out.add(TextSpan(text: t.substring(cut), style: sp.style));

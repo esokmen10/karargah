@@ -19,6 +19,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        SpellChannel.register(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         pending = parse(intent)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "karargah/paylas").also {
             it.setMethodCallHandler { call, result ->

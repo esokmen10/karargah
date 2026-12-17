@@ -272,5 +272,6 @@
   "syncReconnectDetail": "Google session expired, tap to reconnect",
   "driveReconnectNeeded": "Your Google session has expired. Tap \"Reconnect\"; your notes are not affected.",
   "driveReconnect": "Reconnect",
-  "driveErrorDetail": "Error: {detail}"
+  "driveErrorDetail": "Error: {detail}",
+  "spellAddToDictionary": "Add to dictionary"
 }

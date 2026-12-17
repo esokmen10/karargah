@@ -17,8 +17,10 @@ class AppSettings extends ChangeNotifier {
     bool listCollapsed = false,
     String? lockPinHash,
     String? widgetNoteId,
+    Set<String>? userWords,
     Locale? locale,
   })  : _palette = palette,
+        _userWords = userWords ?? <String>{},
         _widgetNoteId = widgetNoteId,
         _lockPinHash = lockPinHash,
         _sidebarWidth = sidebarWidth,
@@ -58,6 +60,7 @@ class AppSettings extends ChangeNotifier {
       listCollapsed: j?['listCollapsed'] as bool? ?? false,
       lockPinHash: j?['lockPin'] as String?,
       widgetNoteId: j?['widgetNote'] as String?,
+      userWords: {...((j?['userWords'] as List?) ?? const []).whereType<String>()},
       locale: lang is String && supportedLocales.any((l) => l.languageCode == lang)
           ? Locale(lang)
           : null,
@@ -76,6 +79,7 @@ class AppSettings extends ChangeNotifier {
         'listCollapsed': _listCollapsed,
         if (_lockPinHash != null) 'lockPin': _lockPinHash,
         if (_widgetNoteId != null) 'widgetNote': _widgetNoteId,
+        if (_userWords.isNotEmpty) 'userWords': _userWords.toList()..sort(),
         'language': _locale?.languageCode,
       };
 
@@ -92,6 +96,14 @@ class AppSettings extends ChangeNotifier {
   bool _listCollapsed;
   String? _lockPinHash;
   String? _widgetNoteId;
+  final Set<String> _userWords;
+
+  /// Yazım denetiminin işaretlemeyeceği kelimeler ("Sözlüğe ekle"; küçük harfle).
+  Set<String> get userWords => _userWords;
+
+  void addUserWord(String w) {
+    if (_userWords.add(w)) notifyListeners();
+  }
   Locale? _locale;
 
   /// Android ana ekranındaki "Sabit not" widget'ında gösterilen not (sadece bu cihazda).

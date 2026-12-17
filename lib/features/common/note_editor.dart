@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/rendering.dart' show RenderEditable;
@@ -7,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/models.dart';
 import '../../data/store.dart';
 import '../../l10n/app_localizations.dart';
+import '../../platform/spell.dart';
 import '../../settings/app_settings.dart' show SettingsScope;
 import '../../theme/karargah_colors.dart';
 import 'dialogs.dart';
@@ -126,6 +128,84 @@ class _NoteEditorState extends State<NoteEditor> {
     final n = _note;
     _title = TextEditingController(text: n?.title ?? '');
     _body = MarkdownController(text: n?.body ?? '');
+    WidgetsBinding.instance.addPostFrameCallback((_) => _runSpell());
+  }
+
+  // ── Yazım denetimi ──
+  Timer? _spellTimer;
+  int _spellGen = 0;
+
+  String get _spellLang => Localizations.localeOf(context).languageCode == 'en' ? 'en' : 'tr';
+
+  void _scheduleSpell() {
+    _spellTimer?.cancel();
+    _spellTimer = Timer(const Duration(milliseconds: 700), _runSpell);
+  }
+
+  Future<void> _runSpell() async {
+    if (!mounted) return;
+    final text = _body.text;
+    final lang = _spellLang;
+    final gen = ++_spellGen;
+    final found = await SpellService.instance.check(text, lang, SettingsScope.of(context).userWords);
+    if (!mounted || gen != _spellGen || _body.text != text) return;
+    _body.misspelled = found;
+    _body.refresh();
+    // Sağ tık menüsünde hemen çıksın diye önerileri önceden al.
+    final words = {for (final (a, b) in found.take(40)) text.substring(a, a + b)};
+    for (final w in words) {
+      unawaited(SpellService.instance.suggest(w, lang));
+    }
+  }
+
+  /// Yazarken eski işaretler kaymasın: imlecin önündekileri bırak, gerisini yeniden denetle.
+  void _onBodyEdited() {
+    final at = _body.selection.baseOffset;
+    if (_body.misspelled.isNotEmpty) {
+      _body.misspelled = [for (final r in _body.misspelled) if (r.$1 + r.$2 < at - 1) r];
+    }
+    _scheduleSpell();
+  }
+
+  (int, int)? _misspellAt(int offset) {
+    for (final r in _body.misspelled) {
+      if (offset >= r.$1 && offset <= r.$1 + r.$2) return r;
+    }
+    return null;
+  }
+
+  Widget _contextMenu(BuildContext context, EditableTextState state) {
+    final l = AppLocalizations.of(context);
+    final items = <ContextMenuButtonItem>[];
+    final hit = _misspellAt(state.textEditingValue.selection.baseOffset);
+    if (hit != null) {
+      final (start, len) = hit;
+      final word = _body.text.substring(start, start + len);
+      final suggestions = SpellService.instance.cachedSuggestions(word, _spellLang) ?? const <String>[];
+      for (final sug in suggestions.take(5)) {
+        items.add(ContextMenuButtonItem(
+          label: sug,
+          onPressed: () {
+            state.hideToolbar();
+            final v = _body.value.replaced(TextRange(start: start, end: start + len), sug);
+            _body.value = v.copyWith(selection: TextSelection.collapsed(offset: start + sug.length));
+            widget.store.updateNoteText(widget.noteId, body: _body.text);
+            _body.misspelled = [for (final r in _body.misspelled) if (r != hit) r];
+            _scheduleSpell();
+          },
+        ));
+      }
+      items.add(ContextMenuButtonItem(
+        label: l.spellAddToDictionary,
+        onPressed: () {
+          state.hideToolbar();
+          SettingsScope.of(context).addUserWord(lowerTr(word));
+          _runSpell();
+        },
+      ));
+    }
+    items.addAll(state.contextMenuButtonItems);
+    return AdaptiveTextSelectionToolbar.buttonItems(anchors: state.contextMenuAnchors, buttonItems: items);
   }
 
   @override
@@ -138,6 +218,7 @@ class _NoteEditorState extends State<NoteEditor> {
     _bodyFocus.dispose();
     _find.dispose();
     _findFocus.dispose();
+    _spellTimer?.cancel();
     super.dispose();
   }
 
@@ -145,7 +226,11 @@ class _NoteEditorState extends State<NoteEditor> {
   /// kullanıcı o alanda yazıyorsa dokunma.
   void _syncControllers(Note n) {
     if (!_titleFocus.hasFocus && _title.text != n.title) _title.text = n.title;
-    if (!_bodyFocus.hasFocus && _body.text != n.body) _body.text = n.body;
+    if (!_bodyFocus.hasFocus && _body.text != n.body) {
+      _body.text = n.body;
+      _body.misspelled = const [];
+      _scheduleSpell();
+    }
   }
 
   void _addTask(String text) {
@@ -317,8 +402,10 @@ class _NoteEditorState extends State<NoteEditor> {
               keyboardType: TextInputType.multiline,
               minLines: 4,
               maxLines: null,
+              contextMenuBuilder: _contextMenu,
               onChanged: (v) {
                 widget.store.updateNoteText(n.id, body: v);
+                _onBodyEdited();
                 if (_finding) _search(_find.text, go: _body.currentMatch);
               },
               ),
