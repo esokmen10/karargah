@@ -98,14 +98,8 @@ class StartPanel extends StatelessWidget {
       _Box(
         icon: Icons.bolt,
         title: l.startQuick,
-        child: GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 2.4,
-          children: [
+        child: Builder(builder: (context) {
+          final acts = <Widget>[
             _Action(Icons.note_add_outlined, l.startNewNote, () {
               final n = store.createNote(parentId: store.defaultNoteParent);
               home.selectNote(n.id);
@@ -123,8 +117,14 @@ class StartPanel extends StatelessWidget {
               if (settings.listCollapsed) settings.setListCollapsed(false);
               WidgetsBinding.instance.addPostFrameCallback((_) => home.searchFocus.requestFocus());
             }),
-          ],
-        ),
+];
+          Widget pair(int i) => Row(children: [
+                Expanded(child: SizedBox(height: 40, child: acts[i])),
+                const SizedBox(width: 8),
+                Expanded(child: SizedBox(height: 40, child: acts[i + 1])),
+              ]);
+          return Column(children: [pair(0), const SizedBox(height: 8), pair(2)]);
+        }),
       ),
       _Box(
         icon: Icons.collections_bookmark_outlined,
