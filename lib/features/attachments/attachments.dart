@@ -396,10 +396,25 @@ class _AudioTileState extends State<_AudioTile> {
             _playing = false;
             _pos = Duration.zero;
           })));
+    AudioJump.instance.addListener(_onJump);
+  }
+
+  /// Nottaki zaman damgasına dokunuldu: bu kayıtsa o andan çal.
+  Future<void> _onJump() async {
+    final j = AudioJump.instance;
+    if (j.attachmentId != widget.a.id || !mounted) return;
+    final path = _localPath(widget.store, widget.a);
+    if (path == null) {
+      await openAttachment(context, widget.store, widget.a);
+      return;
+    }
+    await _player.play(DeviceFileSource(path), position: j.position);
+    if (mounted) setState(() => _playing = true);
   }
 
   @override
   void dispose() {
+    AudioJump.instance.removeListener(_onJump);
     for (final s in _subs) {
       s.cancel();
     }

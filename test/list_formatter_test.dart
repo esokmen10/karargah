@@ -72,4 +72,28 @@ void main() {
       expect(type('Merhaba\n', '1').text, 'Merhaba\n1');
     });
   });
+
+  group('Zaman damgası', () {
+    TextEditingValue type(TimestampFormatter f, String before, String ch) {
+      final old = TextEditingValue(text: before, selection: TextSelection.collapsed(offset: before.length));
+      final nv = TextEditingValue(text: before + ch, selection: TextSelection.collapsed(offset: before.length + 1));
+      return f.formatEditUpdate(old, nv);
+    }
+
+    test('Kayıt sürerken yeni satırın başına zaman eklenir', () {
+      final f = TimestampFormatter(() => formatStamp(1, const Duration(minutes: 12, seconds: 40)));
+      expect(type(f, 'Ders\n', 'A').text, 'Ders\n[🎙1 12:40] A');
+      expect(type(f, '- ', 'B').text, '- [🎙1 12:40] B');
+      expect(type(f, 'Ders d', 'e').text, 'Ders de');
+    });
+    test('Kayıt yoksa dokunmaz', () {
+      final f = TimestampFormatter(() => null);
+      expect(type(f, 'Ders\n', 'A').text, 'Ders\nA');
+    });
+    test('Damga okunur', () {
+      const t = 'x [🎙2 1:02:05] y';
+      expect(stampAt(t, 4), (2, const Duration(hours: 1, minutes: 2, seconds: 5)));
+      expect(stampAt(t, 0), isNull);
+    });
+  });
 }

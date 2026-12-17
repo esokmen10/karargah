@@ -5,9 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:record/record.dart';
 
+import '../../data/models.dart';
 import '../../data/store.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/karargah_colors.dart';
+import '../common/list_formatter.dart' show formatStamp;
 import 'capture.dart';
 
 enum RecordingPhase { idle, starting, recording, saving, error }
@@ -26,6 +28,13 @@ class RecordingController extends ChangeNotifier {
   RecordingPhase phase = RecordingPhase.idle;
   String? noteId;
 
+  /// Bu kaydın nottaki sırası (notun kaçıncı ses kaydı olacağı).
+  int recordingNumber = 1;
+
+  /// Kayıt sürüyorsa [forNote] için şu anki zaman damgası.
+  String? stampFor(String forNote) =>
+      phase == RecordingPhase.recording && noteId == forNote ? formatStamp(recordingNumber, elapsed) : null;
+
   /// Hata açıklaması: 'izin' ya da kısa hata metni.
   String? error;
 
@@ -43,6 +52,8 @@ class RecordingController extends ChangeNotifier {
     if (phase == RecordingPhase.recording || phase == RecordingPhase.starting) return;
     _store = store;
     noteId = forNote;
+    recordingNumber =
+        (store.noteById(forNote)?.attachments.where((a) => a.kind == AttachmentKind.audio).length ?? 0) + 1;
     error = null;
     phase = RecordingPhase.starting;
     notifyListeners();
@@ -238,5 +249,21 @@ class _RecordingBar extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+
+/// Zaman damgasına dokununca ilgili ses kaydını o andan çaldırmak için.
+class AudioJump extends ChangeNotifier {
+  AudioJump._();
+  static final instance = AudioJump._();
+
+  String? attachmentId;
+  Duration position = Duration.zero;
+
+  void request(String id, Duration at) {
+    attachmentId = id;
+    position = at;
+    notifyListeners();
   }
 }

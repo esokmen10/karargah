@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'list_formatter.dart' show audioStamp;
 
 /// Not metnindeki biçimlendirme işaretleri (Markdown):
 ///   **kalın**  *italik*  ~~üstü çizili~~  `kod`
@@ -80,7 +81,8 @@ class MarkdownController extends TextEditingController {
       _line(lines[i], base, children);
       if (i < lines.length - 1) children.add(TextSpan(text: '\n', style: base));
     }
-    final underlined = misspelled.isEmpty ? children : _underline(children);
+    final stamped = _stamps(children, text, base);
+    final underlined = misspelled.isEmpty ? stamped : _underline(stamped);
     return TextSpan(style: base, children: matches.isEmpty ? underlined : _highlight(underlined));
   }
 
@@ -94,6 +96,15 @@ class MarkdownController extends TextEditingController {
         (matches[k], matches[k] + matchLength,
             (TextStyle st) => st.copyWith(backgroundColor: k == currentMatch ? current : other)),
     ]);
+  }
+
+  /// Ses kaydı zaman damgalarını ("[🎙1 12:40]") vurgu renginde gösterir.
+  List<InlineSpan> _stamps(List<InlineSpan> spans, String text, TextStyle base) {
+    final ranges = [
+      for (final m in audioStamp.allMatches(text))
+        (m.start, m.end, (TextStyle st) => st.copyWith(color: accent, fontWeight: FontWeight.w700)),
+    ];
+    return ranges.isEmpty ? spans : _decorate(spans, ranges);
   }
 
   /// Yazım hatalarının altını kırmızı dalgalı çizgiyle çizer.

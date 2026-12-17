@@ -437,5 +437,13 @@
     }
   },
   "spellAddToDictionary": "Sözlüğe ekle",
-  "recordingSaving": "Kaydediliyor…"
+  "recordingSaving": "Kaydediliyor…",
+  "playFromStamp": "Kaydı çal: {time}",
+  "@playFromStamp": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

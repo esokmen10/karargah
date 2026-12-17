@@ -395,7 +395,11 @@ class _NoteEditorState extends State<NoteEditor> {
                   widget.store.updateNoteText(n.id, body: next.text);
                 }
               },
-              inputFormatters: const [ListContinuationFormatter(), SentenceStartFormatter()],
+              inputFormatters: [
+                const ListContinuationFormatter(),
+                const SentenceStartFormatter(),
+                TimestampFormatter(() => RecordingController.instance.stampFor(widget.noteId)),
+              ],
               textCapitalization: TextCapitalization.sentences,
               style: text.bodyLarge?.copyWith(height: 1.55, color: c.text),
               decoration: InputDecoration(
@@ -417,6 +421,7 @@ class _NoteEditorState extends State<NoteEditor> {
               },
               ),
             ),
+            _StampPlayChip(controller: _body, store: widget.store, noteId: widget.noteId),
             AttachmentsSection(store: widget.store, note: n),
             const SizedBox(height: 24),
             Text(
@@ -646,4 +651,43 @@ List<Widget> noteActions(
       },
     ),
   ];
+}
+
+
+/// İmleç bir zaman damgasının üstündeyse "▶ 12:40'tan çal" düğmesi.
+class _StampPlayChip extends StatelessWidget {
+  const _StampPlayChip({required this.controller, required this.store, required this.noteId});
+
+  final TextEditingController controller;
+  final KarargahStore store;
+  final String noteId;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, v, _) {
+        final sel = v.selection;
+        if (!sel.isValid || !sel.isCollapsed) return const SizedBox.shrink();
+        final hit = stampAt(v.text, sel.baseOffset);
+        if (hit == null) return const SizedBox.shrink();
+        final (k, at) = hit;
+        final audios = store.noteById(noteId)?.attachments.where((a) => a.kind == AttachmentKind.audio).toList() ?? const [];
+        if (k < 1 || k > audios.length) return const SizedBox.shrink();
+        final l = AppLocalizations.of(context);
+        final label = formatStamp(k, at).replaceAll(RegExp(r'^\[🎙\d+ |\]$'), '');
+        return Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.tonalIcon(
+              onPressed: () => AudioJump.instance.request(audios[k - 1].id, at),
+              icon: const Icon(Icons.play_arrow),
+              label: Text(l.playFromStamp(label)),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

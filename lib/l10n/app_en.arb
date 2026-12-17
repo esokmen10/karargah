@@ -274,5 +274,6 @@
   "driveReconnect": "Reconnect",
   "driveErrorDetail": "Error: {detail}",
   "spellAddToDictionary": "Add to dictionary",
-  "recordingSaving": "Saving…"
+  "recordingSaving": "Saving…",
+  "playFromStamp": "Play recording from {time}"
 }
