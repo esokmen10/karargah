@@ -202,6 +202,5 @@ List<int> buildNoteDocx(KarargahStore store, Note note, {String untitled = 'AdsÄ
   add('word/document.xml', document);
   add('word/styles.xml', styles);
   add('word/_rels/document.xml.rels', docRels);
-  final List<int>? zip = ZipEncoder().encode(archive);
-  return zip ?? const <int>[];
+  return ZipEncoder().encode(archive);
 }
