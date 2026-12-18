@@ -655,6 +655,13 @@ class KarargahStore extends ChangeNotifier {
     _touch(n);
   }
 
+  void setNoteAlign(String id, String align) {
+    final n = noteById(id);
+    if (n == null || n.align == align) return;
+    n.align = align;
+    _touch(n, immediate: true);
+  }
+
   void togglePin(String id) {
     final n = noteById(id);
     if (n == null) return;

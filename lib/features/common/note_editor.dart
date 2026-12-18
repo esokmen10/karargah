@@ -10,6 +10,7 @@ import '../../data/store.dart';
 import '../../l10n/app_localizations.dart';
 import '../../platform/spell.dart';
 import '../attachments/recording.dart';
+import 'text_align.dart';
 import '../../settings/app_settings.dart' show SettingsScope;
 import '../../theme/karargah_colors.dart';
 import 'dialogs.dart';
@@ -297,6 +298,24 @@ class _NoteEditorState extends State<NoteEditor> {
               controller: _body,
               onChanged: (v) => widget.store.updateNoteText(n.id, body: v),
               trailing: [
+                PopupMenuButton<String>(
+                  tooltip: l.alignLabel,
+                  icon: Icon(alignIcon(n.align), size: 20, color: n.align == 'left' ? c.textMuted : c.accent),
+                  initialValue: n.align,
+                  onSelected: (v) => widget.store.setNoteAlign(n.id, v),
+                  itemBuilder: (_) => [
+                    for (final (v, label) in [
+                      ('left', l.alignLeft),
+                      ('center', l.alignCenter),
+                      ('right', l.alignRight),
+                      ('justify', l.alignJustify),
+                    ])
+                      PopupMenuItem(
+                        value: v,
+                        child: ListTile(leading: Icon(alignIcon(v)), title: Text(label), dense: true),
+                      ),
+                  ],
+                ),
                 AttachButton(store: widget.store, noteId: n.id),
                 ListenableBuilder(
                   listenable: RecordingController.instance,
@@ -387,6 +406,7 @@ class _NoteEditorState extends State<NoteEditor> {
               key: _bodyKey,
               controller: _body..muted = c.textMuted..accent = c.accent,
               focusNode: _bodyFocus,
+              textAlign: noteTextAlign(n.align),
               onTap: () {
                 // "- [ ]" kutusuna dokununca işaretle/kaldır.
                 final next = toggleCheckboxAt(_body.value, _body.selection.baseOffset);

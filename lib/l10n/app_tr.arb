@@ -481,5 +481,10 @@
   "startFromTemplate": "Şablondan",
   "startSearch": "Ara",
   "startLibraries": "Kitaplıklar",
-  "startPinned": "Sabitlenmiş notlar"
+  "startPinned": "Sabitlenmiş notlar",
+  "alignLabel": "Hizalama",
+  "alignLeft": "Sola yasla",
+  "alignCenter": "Ortala",
+  "alignRight": "Sağa yasla",
+  "alignJustify": "İki yana yasla"
 }

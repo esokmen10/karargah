@@ -187,6 +187,7 @@ class Note {
     this.pinned = false,
     this.archived = false,
     this.order,
+    this.align = 'left',
     required this.createdAt,
     required this.updatedAt,
     this.deletedAt,
@@ -208,6 +209,9 @@ class Note {
 
   /// Elle sıralamadaki yeri (küçük olan önce). Hiç sıralanmadıysa null.
   double? order;
+
+  /// Metin hizası: left, center, right, justify.
+  String align;
   final DateTime createdAt;
   DateTime updatedAt;
   DateTime? deletedAt;
@@ -227,6 +231,7 @@ class Note {
         'pinned': pinned,
         if (archived) 'archived': true,
         if (order != null) 'order': order,
+        if (align != 'left') 'align': align,
         'createdAt': createdAt.toUtc().toIso8601String(),
         'updatedAt': updatedAt.toUtc().toIso8601String(),
         'deletedAt': deletedAt?.toUtc().toIso8601String(),
@@ -248,6 +253,7 @@ class Note {
         pinned: j['pinned'] as bool? ?? false,
         archived: j['archived'] as bool? ?? false,
         order: (j['order'] as num?)?.toDouble(),
+        align: const {'center', 'right', 'justify'}.contains(j['align']) ? j['align'] as String : 'left',
         createdAt: _date(j['createdAt']) ?? DateTime.now(),
         updatedAt: _date(j['updatedAt']) ?? DateTime.now(),
         deletedAt: _date(j['deletedAt']),

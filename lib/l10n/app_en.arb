@@ -291,5 +291,10 @@
   "startFromTemplate": "From template",
   "startSearch": "Search",
   "startLibraries": "Libraries",
-  "startPinned": "Pinned notes"
+  "startPinned": "Pinned notes",
+  "alignLabel": "Alignment",
+  "alignLeft": "Align left",
+  "alignCenter": "Center",
+  "alignRight": "Align right",
+  "alignJustify": "Justify"
 }

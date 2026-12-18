@@ -68,7 +68,7 @@ Future<List<int>> buildNotePdf(KarargahStore store, Note note) async {
 
   final body = <pw.Widget>[];
   for (final line in note.body.split('\n')) {
-    body.add(_line(line, base, bold, mono));
+    body.add(_line(line, base, bold, mono, _pdfAlign(note.align)));
   }
 
   final images = <pw.Widget>[];
@@ -204,11 +204,21 @@ List<pw.InlineSpan> _spans(String s, pw.TextStyle style, pw.Font bold, pw.Font m
   return out;
 }
 
-pw.Widget _line(String line, pw.TextStyle base, pw.Font bold, pw.Font mono) {
+pw.TextAlign _pdfAlign(String a) => switch (a) {
+      'center' => pw.TextAlign.center,
+      'right' => pw.TextAlign.right,
+      'justify' => pw.TextAlign.justify,
+      _ => pw.TextAlign.left,
+    };
+
+pw.Widget _line(String line, pw.TextStyle base, pw.Font bold, pw.Font mono, [pw.TextAlign align = pw.TextAlign.left]) {
   if (line.trim().isEmpty) return pw.SizedBox(height: 6);
   final (kind, len) = lineStyleOf(line);
   final rest = line.substring(len);
-  pw.Widget rich(pw.TextStyle st) => pw.RichText(text: pw.TextSpan(style: st, children: _spans(rest, st, bold, mono)));
+  pw.Widget rich(pw.TextStyle st) => pw.SizedBox(
+        width: double.infinity,
+        child: pw.RichText(textAlign: align, text: pw.TextSpan(style: st, children: _spans(rest, st, bold, mono))),
+      );
   switch (kind) {
     case LineStyle.h1:
     case LineStyle.h2:

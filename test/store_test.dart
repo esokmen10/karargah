@@ -415,4 +415,16 @@ void main() {
       expect((await s2.historyOf(n.id)).single.title, 'A');
     });
   });
+
+  test('Not hizası saklanır, eski notlar sola yaslı kalır', () async {
+    final store = KarargahStore(MemoryRepository());
+    await store.load();
+    final n = store.createNote(title: 'Hiza');
+    expect(n.align, 'left');
+    expect(n.toJson().containsKey('align'), isFalse);
+    store.setNoteAlign(n.id, 'justify');
+    final back = Note.fromJson(n.toJson());
+    expect(back.align, 'justify');
+    expect(Note.fromJson({...n.toJson(), 'align': 'saçma'}).align, 'left');
+  });
 }
