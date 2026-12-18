@@ -18,17 +18,35 @@ import '../common/markdown_text.dart';
 /// klasörüne kaydedilip açılır.
 Future<void> exportNotePdf(BuildContext context, KarargahStore store, Note note) async {
   final l = AppLocalizations.of(context);
+  await deliverExport(
+    context,
+    build: () => buildNotePdf(store, note),
+    name: '${safeFileName(note.title.trim().isEmpty ? l.untitledNote : note.title)}.pdf',
+    mime: 'application/pdf',
+  );
+}
+
+/// Dışa aktarılan dosyayı teslim eder: telefonda paylaşma menüsü, bilgisayarda
+/// İndirilenler'e kaydedip açar.
+Future<void> deliverExport(
+  BuildContext context, {
+  required Future<List<int>> Function() build,
+  required String name,
+  required String mime,
+}) async {
+  final l = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final box = context.findRenderObject() as RenderBox?;
+  final dot = name.lastIndexOf('.');
+  final stem = name.substring(0, dot), ext = name.substring(dot);
   try {
-    final bytes = await buildNotePdf(store, note);
-    final name = '${_safeName(note.title.trim().isEmpty ? l.untitledNote : note.title)}.pdf';
+    final bytes = await build();
     if (Platform.isAndroid) {
-      final dir = await Directory.systemTemp.createTemp('karargah-pdf');
+      final dir = await Directory.systemTemp.createTemp('karargah-disa');
       final f = File('${dir.path}/$name');
       await f.writeAsBytes(bytes);
       await SharePlus.instance.share(ShareParams(
-        files: [XFile(f.path, name: name, mimeType: 'application/pdf')],
+        files: [XFile(f.path, name: name, mimeType: mime)],
         sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
       ));
     } else {
@@ -36,7 +54,7 @@ Future<void> exportNotePdf(BuildContext context, KarargahStore store, Note note)
       var f = File('${dir.path}/$name');
       var i = 2;
       while (await f.exists()) {
-        f = File('${dir.path}/${name.substring(0, name.length - 4)} ($i).pdf');
+        f = File('${dir.path}/$stem ($i)$ext');
         i++;
       }
       await f.writeAsBytes(bytes);
@@ -48,7 +66,7 @@ Future<void> exportNotePdf(BuildContext context, KarargahStore store, Note note)
   }
 }
 
-String _safeName(String s) {
+String safeFileName(String s) {
   final t = s.replaceAll(RegExp(r'[\\/:*?"<>|\n\r\t]'), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
   return t.length > 80 ? t.substring(0, 80).trim() : t;
 }

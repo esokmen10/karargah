@@ -210,8 +210,8 @@
   "openSide": "Open side by side",
   "closeSide": "Close",
   "exportPdf": "Export as PDF",
-  "pdfSaved": "PDF saved: {path}",
-  "pdfFailed": "Couldn't create the PDF.",
+  "pdfSaved": "Saved: {path}",
+  "pdfFailed": "Couldn't create the file.",
   "saveAsTemplate": "Save as template",
   "savedAsTemplate": "Template saved (Templates library).",
   "templateLabel": "Template",
@@ -296,5 +296,8 @@
   "alignLeft": "Align left",
   "alignCenter": "Center",
   "alignRight": "Align right",
-  "alignJustify": "Justify"
+  "alignJustify": "Justify",
+  "exportDocx": "Export as Word",
+  "insertDateTime": "Insert date and time (Ctrl+Shift+D)",
+  "wordCount": "{words} words · {chars} characters"
 }

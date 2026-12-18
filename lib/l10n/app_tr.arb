@@ -314,8 +314,8 @@
   "openSide": "Yan yana aç",
   "closeSide": "Kapat",
   "exportPdf": "PDF olarak dışa aktar",
-  "pdfSaved": "PDF kaydedildi: {path}",
-  "pdfFailed": "PDF oluşturulamadı.",
+  "pdfSaved": "Kaydedildi: {path}",
+  "pdfFailed": "Dosya oluşturulamadı.",
   "saveAsTemplate": "Şablon olarak kaydet",
   "savedAsTemplate": "Şablon kaydedildi (Şablonlar kitaplığı).",
   "templateLabel": "Şablon",
@@ -486,5 +486,18 @@
   "alignLeft": "Sola yasla",
   "alignCenter": "Ortala",
   "alignRight": "Sağa yasla",
-  "alignJustify": "İki yana yasla"
+  "alignJustify": "İki yana yasla",
+  "exportDocx": "Word olarak dışa aktar",
+  "insertDateTime": "Tarih ve saat ekle (Ctrl+Shift+D)",
+  "wordCount": "{words} kelime · {chars} karakter",
+  "@wordCount": {
+    "placeholders": {
+      "words": {
+        "type": "int"
+      },
+      "chars": {
+        "type": "int"
+      }
+    }
+  }
 }

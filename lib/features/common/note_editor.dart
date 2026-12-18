@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../platform/spell.dart';
 import '../attachments/recording.dart';
 import 'text_align.dart';
+import '../export/docx_export.dart';
 import '../../settings/app_settings.dart' show SettingsScope;
 import '../../theme/karargah_colors.dart';
 import 'dialogs.dart';
@@ -169,6 +170,56 @@ class _NoteEditorState extends State<NoteEditor> {
     _scheduleSpell();
   }
 
+  /// İmlecin olduğu yere "18.12.2026 20:31" yazar.
+  void _insertDateTime() {
+    final now = DateTime.now();
+    String two(int v) => v.toString().padLeft(2, '0');
+    final stamp = '${two(now.day)}.${two(now.month)}.${now.year} ${two(now.hour)}:${two(now.minute)}';
+    final v = _body.value;
+    final sel = v.selection.isValid ? v.selection : TextSelection.collapsed(offset: v.text.length);
+    _body.value = v.replaced(TextRange(start: sel.start, end: sel.end), stamp).copyWith(
+          selection: TextSelection.collapsed(offset: sel.start + stamp.length),
+        );
+    widget.store.updateNoteText(widget.noteId, body: _body.text);
+    _bodyFocus.requestFocus();
+  }
+
+  /// Alt+↑ / Alt+↓: imlecin olduğu satırı (ya da seçili satırları) yukarı/aşağı taşır.
+  void _moveLine(int dir) {
+    final v = _body.value;
+    final text = v.text;
+    final sel = v.selection;
+    if (!sel.isValid) return;
+    final start = sel.start == 0 ? 0 : text.lastIndexOf('\n', sel.start - 1) + 1;
+    var end = text.indexOf('\n', sel.end);
+    if (end < 0) end = text.length;
+    final block = text.substring(start, end);
+    if (dir < 0) {
+      if (start == 0) return;
+      final prevStart = start - 1 == 0 ? 0 : text.lastIndexOf('\n', start - 2) + 1;
+      final prev = text.substring(prevStart, start - 1);
+      final next = text.replaceRange(prevStart, end, '$block\n$prev');
+      final shift = -(prev.length + 1);
+      _body.value = TextEditingValue(
+        text: next,
+        selection: TextSelection(baseOffset: sel.baseOffset + shift, extentOffset: sel.extentOffset + shift),
+      );
+    } else {
+      if (end >= text.length) return;
+      var nextEnd = text.indexOf('\n', end + 1);
+      if (nextEnd < 0) nextEnd = text.length;
+      final after = text.substring(end + 1, nextEnd);
+      final next = text.replaceRange(start, nextEnd, '$after\n$block');
+      final shift = after.length + 1;
+      _body.value = TextEditingValue(
+        text: next,
+        selection: TextSelection(baseOffset: sel.baseOffset + shift, extentOffset: sel.extentOffset + shift),
+      );
+    }
+    widget.store.updateNoteText(widget.noteId, body: _body.text);
+    _scheduleSpell();
+  }
+
   (int, int)? _misspellAt(int offset) {
     for (final r in _body.misspelled) {
       if (offset >= r.$1 && offset <= r.$1 + r.$2) return r;
@@ -317,6 +368,14 @@ class _NoteEditorState extends State<NoteEditor> {
                   ],
                 ),
                 AttachButton(store: widget.store, noteId: n.id),
+                IconButton(
+                  tooltip: l.insertDateTime,
+                  visualDensity: VisualDensity.compact,
+                  iconSize: 20,
+                  color: c.textMuted,
+                  icon: const Icon(Icons.event_note_outlined),
+                  onPressed: _insertDateTime,
+                ),
                 ListenableBuilder(
                   listenable: RecordingController.instance,
                   builder: (context, _) {
@@ -401,6 +460,10 @@ class _NoteEditorState extends State<NoteEditor> {
                 ...markdownShortcuts(_body, (v) => widget.store.updateNoteText(n.id, body: v)),
                 const SingleActivator(LogicalKeyboardKey.keyF, control: true): _openFind,
                 const SingleActivator(LogicalKeyboardKey.keyF, meta: true): _openFind,
+                const SingleActivator(LogicalKeyboardKey.keyD, control: true, shift: true): _insertDateTime,
+                const SingleActivator(LogicalKeyboardKey.keyD, meta: true, shift: true): _insertDateTime,
+                const SingleActivator(LogicalKeyboardKey.arrowUp, alt: true): () => _moveLine(-1),
+                const SingleActivator(LogicalKeyboardKey.arrowDown, alt: true): () => _moveLine(1),
               },
               child: TextField(
               key: _bodyKey,
@@ -442,6 +505,7 @@ class _NoteEditorState extends State<NoteEditor> {
               ),
             ),
             _StampPlayChip(controller: _body, store: widget.store, noteId: widget.noteId),
+            _WordCount(controller: _body),
             AttachmentsSection(store: widget.store, note: n),
             const SizedBox(height: 24),
             Text(
@@ -620,6 +684,8 @@ List<Widget> noteActions(
         switch (v) {
           case 'pdf':
             await exportNotePdf(context, store, note);
+          case 'docx':
+            await exportNoteDocx(context, store, note);
           case 'template':
             store.saveAsTemplate(note.id);
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.savedAsTemplate)));
@@ -640,6 +706,7 @@ List<Widget> noteActions(
       },
       itemBuilder: (_) => [
         PopupMenuItem(value: 'pdf', child: ListTile(leading: const Icon(Icons.picture_as_pdf_outlined), title: Text(l.exportPdf))),
+        PopupMenuItem(value: 'docx', child: ListTile(leading: const Icon(Icons.description_outlined), title: Text(l.exportDocx))),
         PopupMenuItem(value: 'template', child: ListTile(leading: const Icon(Icons.bookmark_add_outlined), title: Text(l.saveAsTemplate))),
         PopupMenuItem(value: 'duplicate', child: ListTile(leading: const Icon(Icons.copy_outlined), title: Text(l.duplicateNote))),
         if (Platform.isAndroid)
@@ -704,6 +771,39 @@ class _StampPlayChip extends StatelessWidget {
               onPressed: () => AudioJump.instance.request(audios[k - 1].id, at),
               icon: const Icon(Icons.play_arrow),
               label: Text(l.playFromStamp(label)),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+
+/// Notun altında kelime ve karakter sayısı.
+class _WordCount extends StatelessWidget {
+  const _WordCount({required this.controller});
+
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = KarargahColors.of(context);
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, v, _) {
+        final t = v.text.trim();
+        if (t.isEmpty) return const SizedBox.shrink();
+        final words = RegExp(r"[\p{L}\p{N}][\p{L}\p{N}'’\-]*", unicode: true).allMatches(t).length;
+        final chars = t.replaceAll(RegExp(r'\s'), '').length;
+        return Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              l.wordCount(words, chars),
+              style: TextStyle(color: c.textMuted, fontSize: 11.5),
             ),
           ),
         );
